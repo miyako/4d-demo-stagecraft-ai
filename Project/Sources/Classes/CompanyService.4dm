@@ -31,7 +31,7 @@ Function assignment($productionID : Integer; $d : Date; $except : Collection) : 
 	var $key; $key2 : Text
 	var $done : Boolean
 	$available:=This.availableIDs($productionID; $d; $except)
-	$roles:=ds.Role.query("productionID = :1 order by sortOrder"; $productionID).toCollection("ID,name")
+	$roles:=ds.Role.query("productionID = :1 and retired = false order by sortOrder"; $productionID).toCollection("ID,name")
 	$cands:=ds.Casting.query("role.productionID = :1 order by priority"; $productionID).toCollection("roleID,personID,priority")
 	$taken:=[]
 	For each ($r; $roles)
@@ -185,6 +185,27 @@ Function recast($personID : Integer; $from : Date; $to : Date)
 	$prods:=ds.Contract.query("personID = :1"; $personID).toCollection("productionID").extract("productionID").distinct()
 	For each ($p; ds.Performance.query("booking.productionID in :1 and onDate >= :2 and onDate <= :3 and status = :4"; $prods; $from; $to; "scheduled"))
 		This.castPerformance($p)
+	End for each
+
+// After an edit of the cast, the parts or a contract: every performance still to come is cast again.
+// Performances up to yesterday keep the people who were there.
+Function recastProduction($productionID : Integer)
+	var $p : cs.PerformanceEntity
+	var $call : 4D.Entity
+	var $map : Object
+	var $day : Date
+	For each ($p; ds.Performance.query("booking.productionID = :1 and booking.status = :2 and status = :3 and onDate >= :4 order by onDate, startMin"; $productionID; "confirmed"; "scheduled"; cs.Fmt.me.today()))
+		If ($p.onDate#$day)
+			$day:=$p.onDate
+			$map:=This.assignment($productionID; $day; [])
+		End if
+		For each ($call; $p.calls)
+			If ($call.originalPersonID#This.principalID($call.roleID))
+				$call.originalPersonID:=This.principalID($call.roleID)
+				cs.Db.me.save($call)
+			End if
+		End for each
+		This.applyCast($p; $map)
 	End for each
 
 // ------------------------------------------------------------- matrix

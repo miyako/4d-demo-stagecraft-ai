@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "Project/Sources/Forms"
 SANS, SERIF = "Helvetica Neue", "Georgia"
-CENTER = {"Seats", "Needed", "Stock", "Hired", "Packed", "Sold", "Comps", "km", "Hours", "Shows", "Vers.", "m away", "HTTP", "Tick", "Pieces"}
-RIGHT = {"Takings", "Amount", "Est. takings"}
+CENTER = {"Order", "Number", "Seats", "Needed", "Stock", "Hired", "Packed", "Sold", "Comps", "km", "Hours", "Shows", "Vers.", "m away", "HTTP", "Tick", "Pieces"}
+RIGHT = {"A week", "A day", "Takings", "Amount", "Est. takings"}
 P = {}
 def add(name, **o):
     assert name not in P, name
@@ -40,10 +40,11 @@ def listbox(name, x, y, w, h, key, cols, editable=(), meta=False):
     for i, (title, expr, width) in enumerate(cols):
         c = dict(name=f"{name}_c{i}", dataSource=expr, width=width, minWidth=20, truncateMode="withEllipsis" if width > 90 else "none", enterable=i in editable,
                  verticalAlign="middle", header=dict(name=f"{name}_h{i}", text=title))
-        if title in CENTER: c["textAlign"] = "center"
+        if title in CENTER and not (title == "Number" and name == "lb_docs"): c["textAlign"] = "center"
         if title in RIGHT: c["textAlign"] = "right"
         if title == "Tick": c.update(dataSourceTypeHint="boolean", controlType="checkbox"); c["header"]["text"] = "✓"
         if title in ("Sold", "Comps"): c.update(dataSourceTypeHint="number", numberFormat="###,##0")
+        if title in ("Pieces", "Amount") and i in editable: c.update(dataSourceTypeHint="number", numberFormat="###,##0")
         if title == "Takings" and i in editable: c.update(dataSourceTypeHint="number", numberFormat="£###,##0.00")
         columns.append(c)
     assert sum(c[2] for c in cols) <= w - 15, (name, sum(c[2] for c in cols), w)
@@ -105,6 +106,7 @@ button("btn_attOpen", 1160, T + 530, 128, "Go there"); value("m_attNote", 920, T
 page()  # 2 route
 card("cal", 20, T, 800, 568)
 value("t_month", 34, T + 10, 300, 22, "Form.monthTitle", 15, True, font=SERIF)
+button("btn_showNew", 466, T + 8, 110, "New show…"); button("btn_showEdit", 582, T + 8, 110, "Edit show…")
 button("btn_monPrev", 700, T + 8, 50, "‹"); button("btn_monNext", 756, T + 8, 50, "›")
 pic("pic_month", 30, T + 42, 780, 518, "Form.monthPic")
 card("map", 832, T, 468, 376)
@@ -116,6 +118,7 @@ listbox("lb_legs", 838, T + 424, 456, 138, "legs", [("Leaves", "This.leaves", 10
 page()  # 3 company
 card("mx", 20, T, 920, 568)
 value("t_mxTitle", 34, T + 10, 560, 20, "Form.mxTitle", 13, True)
+button("btn_perNew", 612, T + 8, 106, "New person…"); button("btn_perEdit", 724, T + 8, 112, "Edit person…")
 button("btn_mxPrev", 844, T + 8, 40, "‹"); button("btn_mxNext", 888, T + 8, 40, "›")
 pic("pic_matrix", 30, T + 40, 900, 500, "Form.matrixPic")
 value("m_mxKey", 34, T + 545, 890, 16, "Form.mxKey", 11)
@@ -131,7 +134,8 @@ button("btn_relief", 966, T + 528, 320, "Engage a relief for an uncovered part�
 
 page()  # 4 load
 card("pl", 20, T, 736, 568)
-value("t_plTitle", 34, T + 10, 700, 20, "Form.plTitle", 13, True)
+value("t_plTitle", 34, T + 10, 500, 20, "Form.plTitle", 13, True)
+button("btn_kitNew", 542, T + 8, 98, "New item…"); button("btn_kitEdit", 646, T + 8, 100, "Edit item…")
 listbox("lb_lines", 28, T + 40, 720, 484, "lines", [("Item", "This.name", 252), ("Department", "This.category", 86), ("Needed", "This.need", 60), ("Stock", "This.stock", 58), ("Hired", "This.hired", 56), ("Packed", "This.packed", 60), ("State", "This.state", 126)], meta=True)
 button("btn_realloc", 34, T + 532, 150, "Look in stock again"); button("btn_hire", 192, T + 532, 130, "Hire the missing"); button("btn_pack", 330, T + 532, 130, "Tick this line"); button("btn_packAll", 468, T + 532, 130, "Tick everything"); button("btn_plPrint", 606, T + 532, 136, "Packing list PDF")
 card("tk", 768, T, 532, 568, "The truck", 100)
@@ -143,11 +147,12 @@ listbox("lb_dept", 776, T + 360, 516, 200, "depts", [("Department", "This.catego
 page()  # 5 venues
 card("vn", 20, T, 400, 568, "Venues", 70)
 field("in_vFilter", 112, T + 10, 180, "Form.vFilter", placeholder="Name, town or country"); button("btn_vClear", 300, T + 8, 106, "Untick all")
-listbox("lb_venues", 28, T + 42, 384, 416, "venues", [("Tick", "This.tick", 30), ("Venue", "This.name", 164), ("Town", "This.city", 118), ("Seats", "This.capacity", 54)], editable=(0,))
-value("m_vInfo", 34, T + 464, 372, 64, "Form.vInfo", 11, multi=True)
+listbox("lb_venues", 28, T + 42, 384, 388, "venues", [("Tick", "This.tick", 30), ("Venue", "This.name", 164), ("Town", "This.city", 118), ("Seats", "This.capacity", 54)], editable=(0,))
+value("m_vInfo", 34, T + 436, 372, 60, "Form.vInfo", 11, multi=True)
+button("btn_venNew", 34, T + 500, 180, "New venue…"); button("btn_venEdit", 222, T + 500, 184, "Edit this venue…")
 button("btn_locate", 34, T + 532, 180, "Locate on OpenStreetMap"); button("btn_vHoliday", 222, T + 532, 184, "Refresh weather")
 card("cmp", 432, T, 868, 390)
-value("t_cmpTitle", 446, T + 10, 250, 20, "Form.cmpTitle", 13, True)
+drop("dd_show", 446, T + 8, 170, "Form.dd_show"); value("t_cmpTitle", 624, T + 11, 72, 18, "Form.cmpTitle", 12, True)
 field("in_cmpFrom", 700, T + 9, 96, "Form.cmpFrom", "date"); text("m_cmpTo", 800, T + 12, 18, 16, "to", 12); field("in_cmpTo", 820, T + 9, 96, "Form.cmpTo", "date")
 button("btn_cmpPrint", 928, T + 8, 150, "Comparison PDF"); button("btn_pencil", 1086, T + 8, 202, "Pencil the ticked venue…")
 pic("pic_plans", 442, T + 40, 848, 344, "Form.plansPic")
@@ -192,7 +197,7 @@ field("in_qText", 34, T + 30, 200, "Form.q.text", placeholder="Venue, person, ki
 field("in_qFrom", 520, T + 30, 100, "Form.q.from", "date"); field("in_qTo", 632, T + 30, 100, "Form.q.to", "date"); field("in_qSeats", 744, T + 30, 90, "Form.q.minSeats", "number", fmt="###,##0;;")
 button("btn_find", 850, T + 28, 80, "Find", defaultButton=False); button("btn_clear", 936, T + 28, 80, "Clear"); button("btn_save", 1022, T + 28, 128, "Keep this search…"); button("btn_csv", 1158, T + 28, 130, "Export as CSV")
 card("res", 20, T + 88, 920, 480)
-value("t_resTitle", 34, T + 98, 700, 18, "Form.resTitle", 13, True); button("btn_open", 800, T + 95, 128, "Open")
+value("t_resTitle", 34, T + 98, 400, 18, "Form.resTitle", 13, True); drop("dd_new", 500, T + 96, 160, "Form.dd_new"); button("btn_edit", 668, T + 95, 124, "Edit…"); button("btn_open", 800, T + 95, 128, "Open")
 listbox("lb_res", 28, T + 128, 904, 432, "results", [("Kind", "This.kind", 86), ("Reference", "This.ref", 82), ("What", "This.title", 256), ("Detail", "This.detail", 298), ("State", "This.status", 80), ("Date", "This.date", 84)])
 card("fac", 952, T + 88, 348, 170, "Narrow down")
 pic("pic_facets", 960, T + 118, 332, 134, "Form.facetPic")
@@ -235,4 +240,100 @@ value("t_preview", 20, 322, 440, 90, "Form.preview", 12, multi=True)
 value("note_err", 20, 322, 440, 90, "Form.error", 12, True, multi=True)
 button("btn_ok", 330, 428, 130, "Save", defaultButton=True); button("btn_no", 236, 428, 86, "Not now", shortcutKey="[Esc]")
 write("Ask", "AskDialog", pages, 480, 470, "Stagecraft")
+
+# The record editor: one page per kind of record around a shared frame
+pages = []
+EW, EH = 1160, 744
+def lf(key, label, x, y, w, src=None, hint="text", lw=104, fmt=None, placeholder=None, h=22):
+    """Label and field on one row"""
+    text("m_l" + key, x, y + 3, lw, 16, label, 12)
+    if hint == "drop": drop("dd_" + key, x + lw, y - 1, w, f"Form.dd_{key}")
+    else: field("in_" + key, x + lw, y, w, src, hint, placeholder, h=h, fmt=fmt)
+INT, DEC, DEC2, POUND = "###,##0", "###,##0.0##", "##0.0####;-##0.0####", "###,##0.##"
+page()
+rect("bg_main", 0, 0, EW, EH, 0); rect("bar_top", 0, 0, EW, 46, 0)
+value("s_title", 20, 10, 640, 28, "Form.title", 18, True, font=SERIF); value("s_state", 680, 15, 460, 18, "Form.state", 12, align="right")
+card("foot", 20, 596, 1120, 96)
+value("t_effects", 36, 604, 1088, 80, "Form.effects", 12, multi=True); value("note_err", 36, 604, 1088, 80, "Form.error", 12, True, multi=True); value("m_hint", 36, 604, 1088, 80, "Form.hint", 12, multi=True)
+button("btn_delete", 20, 704, 130, "Delete…"); button("btn_retire", 158, 704, 130, "Retire"); button("btn_reload", 300, 704, 210, "Open the current version")
+button("btn_no", 880, 704, 100, "Close", shortcutKey="[Esc]"); button("btn_ok", 988, 704, 152, "Save", defaultButton=True)
+
+page()  # 1 production
+card("show", 20, 58, 372, 292, "The show")
+lf("pTitle", "Title", 34, 90, 240, "Form.d.title"); lf("pLine", "Strapline", 34, 118, 240, "Form.d.strapline"); lf("pAuthor", "Written by", 34, 146, 240, "Form.d.author")
+lf("pCode", "Code", 34, 174, 90, "Form.d.code", placeholder="automatic"); lf("pattern", "Plays", 34, 202, 240, hint="drop")
+lf("pRun", "Runs, minutes", 34, 230, 60, "Form.d.runMinutes", "number", fmt=INT); lf("pInt", "Interval", 216, 230, 60, "Form.d.intervalMinutes", "number", lw=102, fmt=INT)
+lf("pFrom", "Tour from", 34, 258, 96, "Form.d.openedOn", "date"); lf("pTo", "to", 246, 258, 96, "Form.d.closesOn", "date", lw=36)
+lf("color", "Colour", 34, 286, 150, hint="drop"); add("swatch", type="rectangle", left=300, top=286, width=78, height=22, borderRadius=5, stroke="transparent", fill="#808080")
+value("m_pStatus", 34, 318, 344, 18, "Form.pStatus", 11)
+card("need", 20, 360, 372, 224, "What it needs from a stage")
+lf("pW", "Width, m", 34, 392, 66, "Form.d.stageW", "number", fmt=DEC); lf("pD", "Depth, m", 214, 392, 66, "Form.d.stageD", "number", lw=98, fmt=DEC)
+lf("pH", "Flying height, m", 34, 420, 66, "Form.d.flyH", "number", fmt=DEC); lf("pA", "Power, A", 214, 420, 66, "Form.d.powerA", "number", lw=98, fmt=INT)
+lf("pIn", "Get-in, hours", 34, 448, 66, "Form.d.getInHours", "number", fmt=INT); lf("pOut", "Get-out, hours", 214, 448, 66, "Form.d.getOutHours", "number", lw=98, fmt=INT)
+text("m_needNote", 34, 482, 344, 90, "A first-night performance on the get-in day is only planned when the get-in takes six hours or less.", 11)
+card("roles", 404, 58, 416, 526, "Parts and posts", 140)
+button("btn_roleAdd", 644, 66, 80, "Add"); button("btn_roleDel", 730, 66, 80, "Remove")
+listbox("lb_roles", 412, 98, 400, 232, "roles", [("Part or post", "This.name", 136), ("Played by", "This.who", 160), ("Needed", "This.need", 62)])
+lf("rName", "Name", 418, 340, 180, "Form.role.name", lw=60); drop("dd_rDept", 668, 339, 70, "Form.dd_rDept")
+add("in_rNeed", type="checkbox", left=746, top=342, width=70, height=18, text="needed", dataSource="Form.role.required", dataSourceTypeHint="boolean", events=["onClick"], fontFamily=SANS, fontSize=12)
+text("m_castNote", 418, 374, 380, 16, "Who can play it: the principal first, then the understudies", 11)
+listbox("lb_cast", 412, 394, 400, 118, "cast", [("Order", "This.order", 90), ("Name", "This.name", 180), ("Under contract", "This.until", 110)])
+drop("dd_actor", 418, 522, 222, "Form.dd_actor"); button("btn_castAdd", 648, 521, 160, "Add as next in line")
+button("btn_castUp", 418, 552, 180, "Move up"); button("btn_castDel", 606, 552, 202, "Take off this part")
+card("kit", 832, 58, 308, 330, "Kit list", 100)
+button("btn_kitDel", 1048, 66, 80, "Remove")
+listbox("lb_kit", 840, 98, 292, 250, "kit", [("Item", "This.name", 216), ("Pieces", "This.qty", 54)], editable=(1,))
+drop("dd_asset", 842, 355, 196, "Form.dd_asset"); button("btn_kitAdd", 1048, 354, 80, "Add")
+card("bud", 832, 398, 308, 186, "Budget, £")
+listbox("lb_budget", 840, 428, 292, 150, "budget", [("Category", "This.category", 170), ("Amount", "This.pounds", 96)], editable=(1,))
+
+page()  # 2 venue
+card("house", 20, 58, 372, 526, "The house")
+lf("vName", "Name", 34, 90, 240, "Form.d.name"); lf("vCode", "Code", 34, 118, 90, "Form.d.code", placeholder="automatic")
+lf("vAddress", "Address", 34, 146, 240, "Form.d.address"); lf("vCity", "Town", 34, 174, 240, "Form.d.city"); lf("country", "Country", 34, 202, 160, hint="drop")
+lf("vLat", "Latitude", 34, 230, 100, "Form.d.latitude", "number", fmt=DEC2); lf("vLon", "Longitude", 34, 258, 100, "Form.d.longitude", "number", fmt=DEC2)
+button("btn_find", 246, 242, 132, "Look up"); value("m_vSource", 34, 288, 344, 32, "Form.vSource", 11, multi=True)
+lf("vSeats", "Seats", 34, 326, 70, "Form.d.capacity", "number", fmt=INT)
+lf("vContact", "Contact", 34, 354, 240, "Form.d.contact"); lf("vPhone", "Telephone", 34, 382, 160, "Form.d.phone")
+text("m_lvNotes", 34, 413, 104, 16, "Notes", 12); field("in_vNotes", 138, 410, 240, "Form.d.notes", h=160)
+P["in_vNotes"].update(multiline="yes", wordwrap="normal")
+card("stage", 404, 58, 352, 292, "The stage")
+lf("vW", "Width, m", 418, 90, 66, "Form.d.stageW", "number", fmt=DEC); lf("vD", "Depth, m", 598, 90, 66, "Form.d.stageD", "number", lw=78, fmt=DEC)
+lf("vH", "Flying height, m", 418, 118, 66, "Form.d.flyH", "number", fmt=DEC); lf("vA", "Power, A", 598, 118, 66, "Form.d.powerA", "number", lw=78, fmt=INT)
+lf("vLoad", "Loading", 418, 146, 218, "Form.d.loading", placeholder="Level dock, ramp, street…")
+lf("vIn", "Get-in from, h", 418, 174, 66, "Form.d.getInFrom", "number", fmt=INT); lf("vCurfew", "Curfew, h", 598, 174, 66, "Form.d.curfew", "number", lw=78, fmt=INT)
+text("m_stageNote", 418, 212, 322, 60, "Each venue has one stage. A house with two stages is entered as two venues, so that both can be booked at once.", 11)
+card("vbook", 404, 360, 352, 224, "Bookings here")
+listbox("lb_vbook", 412, 390, 336, 186, "vbook", [("Dates", "This.dates", 130), ("Show", "This.show", 110), ("State", "This.status", 74)])
+card("vplan", 768, 58, 372, 526); drop("dd_vshow", 782, 67, 344, "Form.dd_vshow")
+pic("pic_vplan", 774, 100, 360, 476, "Form.vplanPic")
+
+page()  # 3 person
+card("who", 20, 58, 372, 526, "The person")
+lf("wName", "Name", 34, 90, 240, "Form.d.name"); lf("wCode", "Code", 34, 118, 90, "Form.d.code", placeholder="automatic"); lf("wDept", "Department", 34, 146, 100, hint="drop")
+lf("wSkills", "Skills", 34, 174, 240, "Form.d.skills", placeholder="actor, fiddle"); lf("wTown", "Home town", 34, 202, 240, "Form.d.homeTown")
+lf("wMail", "E-mail", 34, 230, 240, "Form.d.email"); lf("wPhone", "Telephone", 34, 258, 160, "Form.d.phone"); lf("licence", "Driving licence", 34, 286, 160, hint="drop")
+text("m_whoNote", 34, 324, 344, 60, "Only somebody with an HGV licence and a contract can be given a truck.", 11)
+card("deals", 404, 58, 736, 300, "Contracts", 120)
+button("btn_dealAdd", 958, 66, 80, "Add"); button("btn_dealDel", 1046, 66, 80, "Remove")
+listbox("lb_deals", 412, 98, 720, 168, "deals", [("Production", "This.show", 200), ("From", "This.from", 100), ("To", "This.to", 100), ("A week", "This.week", 90), ("A day", "This.day", 80), ("Number", "This.number", 110)])
+lf("kShow", "Production", 418, 280, 230, hint="drop", lw=80); lf("kFrom", "From", 750, 280, 96, "Form.deal.startsOn", "date", lw=46); lf("kTo", "To", 906, 280, 96, "Form.deal.endsOn", "date", lw=30)
+lf("kWeek", "Weekly fee, £", 418, 312, 90, "Form.deal.weekPounds", "number", lw=80, fmt=POUND); lf("kDay", "Daily allowance, £", 620, 312, 80, "Form.deal.dayPounds", "number", lw=112, fmt=POUND)
+card("parts", 404, 368, 736, 216, "Parts and posts")
+listbox("lb_parts", 412, 398, 720, 154, "parts", [("Production", "This.show", 200), ("Part or post", "This.role", 240), ("Order", "This.order", 160)])
+text("m_partsNote", 418, 558, 700, 16, "Cast somebody in the screen of the production.", 11)
+
+page()  # 4 stock
+card("item", 20, 58, 372, 526, "The equipment")
+lf("aName", "Name", 34, 90, 230, "Form.d.name", lw=114); lf("aCode", "Code", 34, 118, 90, "Form.d.code", placeholder="automatic", lw=114); lf("category", "Department", 34, 146, 130, hint="drop", lw=114)
+lf("aOwned", "Pieces owned", 34, 184, 80, "Form.d.qtyOwned", "number", fmt=INT, lw=114); lf("aRepair", "of which in repair", 34, 212, 80, "Form.d.qtyRepair", "number", fmt=INT, lw=114)
+lf("aKg", "Weight each, kg", 34, 250, 80, "Form.d.weightKg", "number", fmt=DEC, lw=114); lf("aM3", "Space each, m³", 34, 278, 80, "Form.d.volumeM3", "number", fmt="##0.0##", lw=114)
+lf("aHire", "Hire a day, £", 34, 316, 80, "Form.d.hirePounds", "number", fmt=POUND, lw=114)
+text("m_itemNote", 34, 352, 344, 60, "The hire price is what a missing piece costs. Costs already recorded keep the price of their day.", 11)
+card("carry", 404, 58, 352, 526, "Shows that carry it")
+listbox("lb_carry", 412, 90, 336, 450, "carry", [("Production", "This.show", 230), ("Pieces", "This.qty", 80)])
+text("m_carryNote", 418, 558, 320, 16, "Change the number in the screen of the production.", 11)
+card("lists", 768, 58, 372, 526, "Packing lists still to come back")
+listbox("lb_lists", 776, 90, 356, 486, "lists", [("Where", "This.where", 160), ("Needed", "This.need", 54), ("Stock", "This.stock", 50), ("State", "This.status", 70)])
+write("Edit", "EditDialog", pages, EW, EH, "Stagecraft")
 print("screen forms written")

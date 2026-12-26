@@ -35,7 +35,7 @@ The route stays on top of every page. Click a week and every page is about that 
 
 ### Why B
 
-People in a touring company think in weeks and towns. The strip gives them that as the only navigation they must learn, and it shows the condition of the season at the same time: pale is over, solid is confirmed, dashed is a pencil. The subject never gets lost when the point of view changes. The price is about 100 pixels of height and a limit of roughly three simultaneous tours.
+People in a touring company think in weeks and towns. The strip gives them that as the only navigation they must learn, and it shows the condition of the season at the same time: pale is over, solid is confirmed, dashed is a pencil. The subject never gets lost when the point of view changes. The price is about 100 pixels of height and a limit of four simultaneous tours (the lines get thinner from the third).
 
 ## Recurring ideas
 
@@ -44,6 +44,8 @@ People in a touring company think in weeks and towns. The strip gives them that 
 - **The truck** is drawn with the volume each department takes.
 - **The settlement** is a waterfall from takings to the amount due, in the order of the contract.
 - **Refusals say why.** Lewes is refused with "the show needs 10.0 m, the venue has 9.0 m".
+
+- **Consequences before saving.** An edit that touches confirmed weeks names each week and what happens to it, and the button then says *Save with these effects*. The editing window opens from the page where the record is used, so there is no separate module of master data.
 
 ## Appearance
 

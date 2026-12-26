@@ -32,7 +32,7 @@ Function figures($b : cs.BookingEntity) : Object
 	$o:=This.calculate({gross: Num($perfs.sum("gross")); vatPct: $b.vatPct; offTop: Num($lines.query("kind = :1"; "offTop").sum("amount")); recharges: Num($lines.query("kind = :1"; "recharge").sum("amount")); credits: Num($lines.query("kind = :1"; "credit").sum("amount")); dealType: $b.dealType; guarantee: $b.guarantee; splitPct: $b.splitPct})
 	$o.sold:=Num($perfs.sum("ticketsSold"))
 	$o.comps:=Num($perfs.sum("comps"))
-	$o.seats:=$perfs.query("status # :1"; "cancelled").length*$b.venue.capacity
+	$o.seats:=$perfs.query("status # :1"; "cancelled").length*$b.terms.seats
 	$o.house:=$o.seats=0 ? 0 : (100*($o.sold+$o.comps)/$o.seats)
 	return $o
 
@@ -40,7 +40,11 @@ Function figures($b : cs.BookingEntity) : Object
 Function projection($b : cs.BookingEntity) : Object
 	var $shows : Integer
 	var $o : Object
-	$shows:=cs.BookingService.me.schedule($b.production; $b.startsOn; $b.endsOn).length
+	// a confirmed booking has its own performances; a pencil follows the pattern of the show
+	$shows:=ds.Performance.query("bookingID = :1 and status # :2"; $b.ID; "cancelled").length
+	If ($shows=0)
+		$shows:=cs.BookingService.me.schedule($b.production; $b.startsOn; $b.endsOn).length
+	End if
 	$o:=This.calculate({gross: Round($shows*$b.venue.capacity*$b.targetPct/100; 0)*$b.avgTicket; vatPct: $b.vatPct; offTop: 0; recharges: 0; credits: 0; dealType: $b.dealType; guarantee: $b.guarantee; splitPct: $b.splitPct})
 	$o.projected:=True
 	return $o
@@ -68,7 +72,7 @@ Function _recordReturns($performanceID : Integer; $sold : Integer; $comps : Inte
 	cs.Db.me.require($p.status#"cancelled"; "That performance was cancelled.")
 	cs.Db.me.require($p.onDate<=cs.Fmt.me.today(); "Returns can be entered from the day of the performance.")
 	cs.Db.me.require(($sold>=0) && ($comps>=0) && ($gross>=0); "Returns cannot be negative.")
-	cs.Db.me.require(($sold+$comps)<=$p.booking.venue.capacity; "That is more people than the "+String($p.booking.venue.capacity)+" seats at "+$p.booking.venue.name+".")
+	cs.Db.me.require(($sold+$comps)<=$p.booking.terms.seats; "That is more people than the "+String($p.booking.terms.seats)+" seats at "+$p.booking.venue.name+".")
 	cs.Db.me.require(($sold>0) || ($gross=0); "Takings need at least one ticket sold.")
 	$before:=String($p.ticketsSold)+" sold, "+cs.Fmt.me.money($p.gross)
 	$p.ticketsSold:=$sold

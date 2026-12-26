@@ -90,6 +90,32 @@ Function xml($t : Text) : Text
 Function n($r : Real) : Text
 	return Replace string(String(Round($r; 2); "&xml"); ","; ".")
 
+// Values typed into a form may arrive empty or with stray spaces
+Function real($v : Variant) : Real
+	If (Value type($v)=Is text)
+		return Num($v)
+	End if
+	return ((Value type($v)=Is real) || (Value type($v)=Is longint)) ? $v : 0
+
+Function text($v : Variant) : Text
+	return Value type($v)=Is text ? Trim($v) : ""
+
+Function date($v : Variant) : Date
+	Case of
+		: (Value type($v)=Is date)
+			return $v
+		: (Value type($v)=Is text) && (Length($v)>=10)
+			return This.fromIso($v)
+	End case
+	return !00-00-00!
+
+// "a, b and c"
+Function list($items : Collection) : Text
+	If ($items.length<2)
+		return $items.join("")
+	End if
+	return $items.slice(0; $items.length-1).join(", ")+" and "+String($items[$items.length-1])
+
 // A nullable link as a number: Num(Null) is an error for database values
 Function ref($v : Variant) : Integer
 	return ((Value type($v)=Is real) || (Value type($v)=Is longint)) ? $v : 0

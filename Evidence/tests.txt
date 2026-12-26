@@ -143,7 +143,7 @@ PASS search: only confirmed ones [got 1, expected 1]
 PASS search: bookings in this week [got 2, expected 2]
 PASS search: venues with 450 seats or more [got 5, expected 5]
 PASS search: a part finds its people
-PASS search: the chips add up [got 137, expected 137]
+PASS search: the chips add up [got 140, expected 140]
 PASS search: an @ in the text is only a character [got 0, expected 0]
 PASS search: CSV quotes quotes
 PASS services: Nager.Date: St Patrick's Day [11 days]
@@ -178,9 +178,140 @@ PASS drawings: the running order of the last day ends with the get-out [got Get-
 PASS drawings: names are escaped
 PASS pdf: Tour book is written [Saved TB-0001.pdf, 9 pages, 82 KB]
 PASS pdf: Venue settlement is written [Saved ST-0016.pdf, 2 pages, 43 KB]
+PASS register, validation: an empty production [Give the record a code, or a name to make one from.
+Give the production a title.
+The tour needs a first day, and a last day on or after it.]
+PASS register, validation: a tour that ends before it starts [The tour needs a first day, and a last day on or after it.]
+PASS register, validation: two parts with one name [There are two parts called Ada.]
+PASS register, validation: the same person twice in a part [Somebody is named twice for Ada.]
+PASS register, validation: a kit line without a number [LED profile spot needs a number of pieces, 1 or more.]
+PASS register, validation: a code in use [The code SALT is already taken.]
+PASS register, validation: an empty venue [Give the record a code, or a name to make one from.
+Give the venue a name and a town.
+The position is missing: look it up, or type latitude and longitude. Driving times depend on it.
+The number of seats must be between 1 and 5000.
+The stage width must be between 2 and 40.
+The stage depth must be between 2 and 40.]
+PASS register, validation: every problem is listed at once
+PASS register, validation: a curfew before the get-in [The curfew must be later than the get-in.]
+PASS register, validation: a position on the other side of the world [Latitude must be between 49 and 62.]
+PASS register, validation: half an e-mail address [The e-mail address is not complete.]
+PASS register, validation: two contracts at once for one show [Two contracts for The Salt Road overlap.]
+PASS register, validation: a contract without a fee [The contract for The Salt Road needs a weekly fee, and a daily allowance of 0 or more.]
+PASS register, validation: more in repair than owned [The number in repair must be between 0 and the 3 owned.]
+PASS register, validation: an item without a weight [The weight of one piece, in kg, must be between 0.01 and 2000.]
+PASS register, validation: refused records leave nothing behind [got 3/26/55/62/18/21/28/28/34/311/1427/596/7, expected 3/26/55/62/18/21/28/28/34/311/1427/596/7]
+PASS register, creation: equipment is created [SC-12]
+PASS register, creation: a venue is created with a code from its town [IPSW]
+PASS register, creation: a production is created with kit and budget [TIN planned]
+PASS register, creation: a person is created with a contract [P28 CT-0028]
+PASS register, creation: contract numbers stay unique [got 1, expected 1]
+PASS register, creation: parts are added and cast [part The Moonraker, cast of The Moonraker, part The Constable]
+PASS register, creation: each creation is on record [got 4, expected 4]
+PASS register, flows: the new venue can be compared [287 km]
+PASS register, flows: the new show is pencilled at the new venue [BK-0037]
+PASS register, flows: and confirmed
+PASS register, flows: the new person is called for every performance [got 5, expected 5]
+PASS register, flows: the uncast part is an open gap [got 5, expected 5]
+PASS register, flows: the new kit is on the packing list, one short
+PASS register, flows: the missing piece is hired at the new price
+PASS register, flows: the new driver takes the truck
+PASS register, flows: a tour book is issued [TB-0002]
+PASS register, flows: a packing list is issued [PK-0002]
+PASS register, editing: a venue is edited [contact]
+PASS register, editing: only the changed field is on record [got Lemon Street Stage: contact, expected Lemon Street Stage: contact]
+PASS register, editing: saving without a change records nothing
+PASS register, editing: nor for a production with all its rows
+PASS register, editing: a change of capitals counts
+PASS register, editing: a person is edited
+PASS register, editing: equipment is edited
+PASS register, editing: a production is edited [strapline, budget for Marketing]
+PASS register, editing: a code never changes [The code PR-05 is on issued papers and cannot be changed.]
+PASS register, conflicts: the first save goes through
+PASS register, conflicts: the second is stopped [Somebody else changed this record since you opened it. Nothing was saved. Open the current version and make your change there.]
+PASS register, conflicts: and marked as a conflict
+PASS register, conflicts: a changed part is a conflict for the production
+PASS register, conflicts: deleting an outdated version is stopped too
+PASS register, conflicts: and so is retiring one
+PASS register, conflicts: an added understudy is a conflict
+PASS register, conflicts: a new record has no conflict
+PASS register, rollback: a late failure undoes everything [Broken on purpose after the rows were written.]
+PASS register, rollback: no part is left over [got 0, expected 0]
+PASS register, rollback: an edit waiting for consent leaves no trace [6 bookings affected]
+PASS register, contracts: a shorter contract shows who has to be recast [Cardigan, 9–13 Mar 2027: 4 calls recast | Kilkenny, 16–20 Mar 2027: 5 calls recast | Delft, 6–10 Apr 2027: 5 calls recast]
+PASS register, contracts: consent to other effects does not count
+PASS register, contracts: with consent the cast is changed [5 calls]
+PASS register, contracts: a longer contract brings them back [got 5, expected 5]
+PASS register, contracts: a raise cannot reach back into settled weeks [This would change the wages of BK-0015 (Perth, 2–6 Feb 2027), which is settled. Leave that contract as it was up to 6 Feb 2027, and add a new one from a later day.]
+PASS register, contracts: nor can the contract disappear [This would change the wages of BK-0015 (Perth, 2–6 Feb 2027), which is settled. Leave that contract as it was up to 6 Feb 2027, and add a new one from a later day.]
+PASS register, contracts: a new contract from a later day carries the raise
+PASS register, contracts: a closed tour is closed [This would change the wages of BK-0008 (Galway, 10–14 Nov 2026), which is settled. Leave that contract as it was up to 14 Nov 2026, and add a new one from a later day.]
+PASS register, contracts: losing the licence shows the truck without a driver [Ipswich, 4–8 May 2027: the truck loses its driver]
+PASS register, contracts: and takes them off the wheel
+PASS register, castAndKit: somebody from a closed tour signs again
+PASS register, castAndKit: casting a part shows the gaps closing [Ipswich, 4–8 May 2027: 5 calls recast; 5 gaps closed]
+PASS register, castAndKit: the new principal is called, not covering
+PASS register, castAndKit: a new part without anybody is a new gap [Ipswich, 4–8 May 2027: 5 new calls; 5 new gaps without cover (The Bailiff)]
+PASS register, castAndKit: an unplayed part disappears with its calls
+PASS register, castAndKit: a longer kit list shows what is short [Ipswich, 4–8 May 2027: packing list 4 → 7 pieces; 3 more pieces short]
+PASS register, castAndKit: the open packing list follows [got 3, expected 3]
+PASS register, castAndKit: an item leaves the kit list
+PASS register, castAndKit: the loaded truck keeps it [got 146, expected 146]
+PASS register, castAndKit: open lists drop it [got 0, expected 0]
+PASS register, castAndKit: a part that was played is kept for the record [20 past calls]
+PASS register, castAndKit: and has no calls to come [got 0, expected 0]
+PASS register, stock: kit in repair shows the shortages [Shrewsbury, 17–21 Feb 2027: 2 more pieces short; the packed list is open again | King's Lynn, 23–27 Feb 2027: 2 more pieces short]
+PASS register, stock: no list holds more than there is
+PASS register, stock: repaired kit fills the lists again
+PASS register, stock: loaded and returned lists were not touched [got 72, expected 72]
+PASS register, stock: fewer than are out on a truck [6 pieces are on a loaded truck; the number owned cannot be lower.]
+PASS register, venues: a smaller stage shows that the show no longer fits [Kilkenny, 16–20 Mar 2027: Stage width: the show needs 10.0 m, the venue has 6.0 m.]
+PASS register, venues: until agreed, the stage keeps its size
+PASS register, venues: a new position plans the truck again
+PASS register, venues: returns are in for the first night in Durham
+PASS register, venues: a house smaller than last night's audience [216 people have already been in for one performance of the current booking; the house cannot be smaller.]
+PASS register, history: the venue of a settled booking is edited
+PASS register, history: its production too
+PASS register, history: and its kit
+PASS register, history: settlement, house, wages, load and running order are as they were [got 665028|1344000|262857|73.333333333333|868|[{"from":540,"to":840,"title":"Get-in","lines":["Truck to ramp, 1 in 8","Fit-up, 5 hours"],"kind":"in"},{"from":840,"to":960,"title":"Focus and sound check","lines":["Lighting focus, then company on stage"],"kind":"in"},{"from":1135,"to":1255,"title":"19:30  Curtain up","lines":["Half 18:55 · beginners 19:25","Evening","Curtain down 20:55"],"kind":"show","performanceID":1,"gaps":0}], expected 665028|1344000|262857|73.333333333333|868|[{"from":540,"to":840,"title":"Get-in","lines":["Truck to ramp, 1 in 8","Fit-up, 5 hours"],"kind":"in"},{"from":840,"to":960,"title":"Focus and sound check","lines":["Lighting focus, then company on stage"],"kind":"in"},{"from":1135,"to":1255,"title":"19:30  Curtain up","lines":["Half 18:55 · beginners 19:25","Evening","Curtain down 20:55"],"kind":"show","performanceID":1,"gaps":0}]]
+PASS register, history: the statement is not out of date
+PASS register, history: no issued paper changed [got ba2bf28a3ad1378281448958fcec7eaaf44d378b6fc00eae70045300581d9463current d80c1e03330e7a36f585e55c8aba77f777f4aeb567978d23abf73f7255dbea7dcurrent 135e6772ca905c736e7812060d686a1ae72a2054f951f300cc55805925d18bf6current fac562476a2184425c4cce4be902bc0f7715150739c7a135b7c210cab8e3f16fcurrent d3f2c51885dbb7f93ea5e5b5bb6daa78e60a2021b67b27d138062a9465028687current 81623b4f994b3908be034d57b3ea0547ea12e5e7f58821301d4c0f513c1e95ffcurrent c3c85957401fdc8b9d959976a367b57e3035265949571e4a85d2f38a6038e9d7current 072e63ef1256e3fb191c02ea20ceda94c8abe8a389bdcead1dcc91afc245f84ecurrent 3046224a573d423055a589b4246e398dc95fa892ba0eb96a7c659ad2908e164bcurrent 3eb4ead06f69cec3d42f8f7cf664e092cbd202768c22eb5a7834d76e4a84a2d4current 1484ff64d6140708eea87d59ae3cf12b3eb02a8f21f29ae490c4c152a764ebc4current c4b6cf254882a6905886aa09307ecdea914314de9833c2c2eeb48735411bc0becurrent 157c9d3f814861171e906f249b4c0a93c077cecb80ca6e80356a22b63433ae6fcurrent 8780d90fd6944c536efbb4ebaa5d67397d874c15a26f8db6447da6319e5cc750current 80b699719c543f77716aa8c6fbb5bdafff1d9af5e59056c59a7100c426eec41ccurrent 576dce2f6c71563188b92c3c94d87472119ad8fc209c99a3d3314f8f0635ec4esuperseded 84f812e1976dd22e58883c861f796af90bb4d99dce562ec57f89804ae36aeef7current 05474b0542ffaa0d53cfb1f16ba96db8cda712396f20caa4dc9d76e8d686f31ecurrent a7656759c07da7ee5e6d2c5ac1f814b8543c50f0b0988e66681303dd2587751ecurrent 79e1ad5ddb2db9a1cf18737262b7c243350dcca40edb84d1d5b1f04472154428current 9adcf47cad55b2126865e1567476e8c4cdce8ca7c360e34660789d7b8f0378b3current, expected ba2bf28a3ad1378281448958fcec7eaaf44d378b6fc00eae70045300581d9463current d80c1e03330e7a36f585e55c8aba77f777f4aeb567978d23abf73f7255dbea7dcurrent 135e6772ca905c736e7812060d686a1ae72a2054f951f300cc55805925d18bf6current fac562476a2184425c4cce4be902bc0f7715150739c7a135b7c210cab8e3f16fcurrent d3f2c51885dbb7f93ea5e5b5bb6daa78e60a2021b67b27d138062a9465028687current 81623b4f994b3908be034d57b3ea0547ea12e5e7f58821301d4c0f513c1e95ffcurrent c3c85957401fdc8b9d959976a367b57e3035265949571e4a85d2f38a6038e9d7current 072e63ef1256e3fb191c02ea20ceda94c8abe8a389bdcead1dcc91afc245f84ecurrent 3046224a573d423055a589b4246e398dc95fa892ba0eb96a7c659ad2908e164bcurrent 3eb4ead06f69cec3d42f8f7cf664e092cbd202768c22eb5a7834d76e4a84a2d4current 1484ff64d6140708eea87d59ae3cf12b3eb02a8f21f29ae490c4c152a764ebc4current c4b6cf254882a6905886aa09307ecdea914314de9833c2c2eeb48735411bc0becurrent 157c9d3f814861171e906f249b4c0a93c077cecb80ca6e80356a22b63433ae6fcurrent 8780d90fd6944c536efbb4ebaa5d67397d874c15a26f8db6447da6319e5cc750current 80b699719c543f77716aa8c6fbb5bdafff1d9af5e59056c59a7100c426eec41ccurrent 576dce2f6c71563188b92c3c94d87472119ad8fc209c99a3d3314f8f0635ec4esuperseded 84f812e1976dd22e58883c861f796af90bb4d99dce562ec57f89804ae36aeef7current 05474b0542ffaa0d53cfb1f16ba96db8cda712396f20caa4dc9d76e8d686f31ecurrent a7656759c07da7ee5e6d2c5ac1f814b8543c50f0b0988e66681303dd2587751ecurrent 79e1ad5ddb2db9a1cf18737262b7c243350dcca40edb84d1d5b1f04472154428current 9adcf47cad55b2126865e1567476e8c4cdce8ca7c360e34660789d7b8f0378b3current]
+PASS register, history: every paper matches its checksum [21 papers]
+PASS register, history: the old name is still on the old paper
+PASS register, removal: a venue with bookings is not deleted [Renamed House cannot be deleted: 2 bookings refer to it. Retire it instead: it stays in the records and is no longer offered.]
+PASS register, removal: retiring is offered instead
+PASS register, removal: but not while a booking is confirmed there [Nore Stage cannot be deleted: 1 booking refers to it.]
+PASS register, removal: retiring it is refused as well [Nore Stage cannot be retired yet: BK-0028 (16–20 Mar 2027) is confirmed.]
+PASS register, removal: the workshop stays [Lantern Lane Workshop cannot be deleted: the trucks start from it.]
+PASS register, removal: a production with bookings is not deleted [Smaller Hours cannot be deleted: 8 bookings refer to it, 8 papers were issued for it and 5 people have a contract for it. Retire it instead: it stays in the records and is no longer offered.]
+PASS register, removal: a person who was called is not deleted [Rosalind Ekwueme cannot be deleted: 55 calls name them, they have 2 contracts, they are cast as Mercy Tallow and an absence is on record.]
+PASS register, removal: a person under contract is not retired [Rosalind Ekwueme cannot be retired yet: the contract for The Salt Road runs until 14 Feb 2027 and the contract for The Salt Road runs until 11 Apr 2027.]
+PASS register, removal: kit on packing lists is not deleted [LED profile spot cannot be deleted: The Salt Road and A Midwinter Engine carry it and 20 packing lists name it.]
+PASS register, removal: kit of a touring show is not retired [LED profile spot cannot be retired yet: The Salt Road and A Midwinter Engine carry it.]
+PASS register, removal: a venue is retired
+PASS register, removal: it cannot be pencilled [Renamed House is retired. Bring it back before booking it.]
+PASS register, removal: its bookings are still there
+PASS register, removal: a closed production is retired
+PASS register, removal: it cannot be pencilled either [Smaller Hours is retired. Bring it back before booking it.]
+PASS register, removal: its people can retire
+PASS register, removal: a retired person is not cast [Ines Hathersage is retired and cannot be cast as The Moonraker.]
+PASS register, removal: its kit can retire
+PASS register, removal: retired kit joins no show [Kitchen wall is retired and cannot join a kit list.]
+PASS register, removal: a venue comes back
+PASS register, removal: an unused venue is deleted
+PASS register, removal: an unused production goes with its parts and kit list
+PASS register, removal: an unused person is deleted
+PASS register, removal: unused stock is deleted
+PASS register, removal: deletions are on record [got 4, expected 4]
+PASS register, finding: as a production
+PASS register, finding: as equipment
+PASS register, finding: as a booking
+PASS register, finding: and the new person [got 1, expected 1]
+PASS register, finding: and the new venue
+PASS register, finding: retired records can be listed [got Equipment,Person,Production, expected Equipment,Person,Production]
 PASS reset: the season is rebuilt [The demonstration season is ready.]
 PASS reset: 33 bookings again [got 33, expected 33]
 PASS reset: the test pencils are gone [got 0, expected 0]
 PASS reset: no relief left [got 0, expected 0]
-TOTAL 184 checks, 0 failed
-Finished in 1.3 s, 2026-12-26T15:53:53.945Z, 4D F0012103
+TOTAL 308 checks, 0 failed
+Finished in 3.4 s, 2026-12-26T21:27:46.130Z, 4D F0012103

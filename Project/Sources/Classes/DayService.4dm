@@ -5,17 +5,17 @@ shared singleton Class constructor()
 Function runningOrder($b : cs.BookingEntity; $d : Date) : Collection
 	var $out : Collection:=[]
 	var $p : cs.PerformanceEntity
-	var $prod : 4D.Entity
+	var $prod : Object
 	var $f : cs.Fmt:=cs.Fmt.me
 	var $in; $down; $half : Integer
 	var $last : 4D.Entity
 	If (($b=Null) || ($d<$b.startsOn) || ($d>$b.endsOn))
 		return $out
 	End if
-	$prod:=$b.production
+	$prod:=$b.terms
 	If ($d=$b.startsOn)
-		$in:=$b.venue.getInFrom*60
-		$out.push({from: $in; to: $in+($prod.getInHours*60); title: "Get-in"; lines: ["Truck to "+Lowercase($b.venue.loading); "Fit-up, "+String($prod.getInHours)+" hours"]; kind: "in"})
+		$in:=$prod.getInFrom*60
+		$out.push({from: $in; to: $in+($prod.getInHours*60); title: "Get-in"; lines: ["Truck to "+Lowercase($prod.loading); "Fit-up, "+String($prod.getInHours)+" hours"]; kind: "in"})
 		$out.push({from: $in+($prod.getInHours*60); to: $in+(($prod.getInHours+2)*60); title: "Focus and sound check"; lines: ["Lighting focus, then company on stage"]; kind: "in"})
 	End if
 	For each ($p; $b.performances.query("onDate = :1 and status # :2"; $d; "cancelled").orderBy("startMin"))

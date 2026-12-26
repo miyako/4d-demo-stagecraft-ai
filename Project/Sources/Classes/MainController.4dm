@@ -75,7 +75,7 @@ Function go($page : Integer)
 Function refresh()
 	var $sub : Collection
 	var $b : cs.BookingEntity:=This.booking
-	$sub:=["What is happening, what is ready and what still needs you"; "Where both tours go next"; "Who plays what, on which night"; "What travels, and whether it fits"; "Which stage suits the show"; "What the week earned, and what we are owed"; "Issued papers, kept exactly as they were"; "Every record, by any combination of facts"; "Appearance, calendar and services"]
+	$sub:=["What is happening, what is ready and what still needs you"; "Where every tour goes next"; "Who plays what, on which night"; "What travels, and whether it fits"; "Which stage suits the show"; "What the week earned, and what we are owed"; "Issued papers, kept exactly as they were"; "Every record, by any combination of facts"; "Appearance, calendar and services"]
 	Form.title:=This.names()[This.page-1]
 	Form.subtitle:=$sub[This.page-1]
 	If (($b#Null) && ([1; 3; 4; 5; 6; 7].indexOf(This.page)>=0))
@@ -122,6 +122,40 @@ Function ask($spec : Object) : Object
 	DIALOG("Ask"; $data)
 	CLOSE WINDOW($win)
 	return $data.result
+
+// Opens the record editor. ID 0 starts a new record. Answers what was done, or Null after Close.
+Function edit($kind : Text; $id : Integer) : Object
+	var $data; $r : Object
+	var $win : Integer
+	If (($id#0) && (cs.RecordService.me.of($kind).entity($id)=Null))
+		This.say("That record has been deleted."; True)
+		return Null
+	End if
+	$data:={kind: $kind; id: $id; bookingID: This.bookingID}
+	$win:=Open form window("Edit"; Movable form dialog box; Horizontally centered; Vertically centered)
+	SET WINDOW TITLE("Edit a "+($kind="stock" ? "stock item" : $kind); $win)
+	DIALOG("Edit"; $data)
+	CLOSE WINDOW($win)
+	$r:=$data.result
+	If ($r#Null)
+		This.done($r; This.outcome($r))
+	End if
+	return $r
+
+Function outcome($r : Object) : Text
+	Case of
+		: (Bool($r.deleted))
+			return $r.label+" is deleted."
+		: (Bool($r.retired))
+			return $r.label+" is retired. It stays in the records and is no longer offered."
+		: (Bool($r.restored))
+			return $r.label+" is back in use."
+		: (Bool($r.created))
+			return $r.label+" is in the register."
+		: ($r.changed.length=0)
+			return "Nothing was changed."
+	End case
+	return $r.label+" is saved."+($r.effects.length>0 ? (" "+This.f.plural($r.effects.length; "effect"; "effects")+" on confirmed bookings.") : "")
 
 Function exports() : 4D.Folder
 	If ((Storage.paths#Null) && (Storage.paths.exports#Null))

@@ -4,7 +4,7 @@ A single-user native 4D 21.3 project. No web server, REST, SQL server, plug-ins,
 
 ```mermaid
 flowchart TB
-  F[Native forms: Main, Ask] --> C[MainController + 9 page classes]
+  F[Native forms: Main, Ask, Edit] --> C[MainController, 9 page classes, EditDialog + 4 editors]
   C --> S[Domain services]
   C --> V[Scenic: SVG drawings]
   C --> T[Theme, Prefs]
@@ -19,8 +19,10 @@ flowchart TB
 
 | Layer | Classes | Rule |
 |---|---|---|
-| Forms | `Main` (nine pages), `Ask`, 28 `Doc_*` print forms | Object methods are one call into a class |
+| Forms | `Main` (nine pages), `Ask`, `Edit` (four pages), 28 `Doc_*` print forms | Object methods are one call into a class |
 | Pages | `BoardPage`, `RoutePage`, `CompanyPage`, `LoadPage`, `VenuesPage`, `MoneyPage`, `DocumentsPage`, `FindPage`, `SettingsPage` | Collect input, call a service, show the result |
+| Editors | `EditDialog`, `ProductionEditor`, `VenueEditor`, `PersonEditor`, `StockEditor` | Fill the form from a draft and gather it again; no rules |
+| Register | `RecordService`, `ProductionRecord`, `VenueRecord`, `PersonRecord`, `StockRecord`, `ImpactService` | Validation, saving, retiring and deleting; no form access |
 | Services | `BookingService`, `CompanyService`, `PackingService`, `LogisticsService`, `VenueService`, `SettlementService`, `DayService`, `DocumentService`, `SearchService` | All business rules; no form access |
 | Persistence | `Db`, entity classes | `atomic()` is the only place with transactions |
 | Outside | `Http`, three API classes | Each request writes an `ApiLog` row |
@@ -31,6 +33,10 @@ flowchart TB
 **One result shape.** Services return `{success, message, …}`. A rule violation is a sentence for the user. An unexpected error keeps its call chain in `trace` and is reported, not swallowed.
 
 **`Db.atomic(owner; function; arguments)`** starts the transaction, runs the work, validates, or cancels on any throw. `Db.save()` throws when 4D refuses a save, so a half-written unit of work cannot be validated.
+
+**Editors work on drafts.** `RecordService.open()` returns a plain object with the record, its related rows and a fingerprint of all their stamps. The form edits the draft; the database is not touched until `save()`, which compares the fingerprint first. A change to a related row, such as a contract, therefore counts as a conflict too.
+
+**Effects are measured, not predicted.** A save takes a picture of the confirmed bookings, makes the change with the real casting and packing services, takes a second picture and compares. If they differ and the user has not agreed to exactly these effects, the transaction is rolled back and the effects are shown.
 
 **The seed is a replay.** `SeedData` does not insert finished rows. It moves the working date through the season and calls the same services as the buttons. Seeded data therefore obeys the application's rules, and seeding tests the services.
 

@@ -21,6 +21,7 @@
 		<field name="color" uuid="F0010016000000000000000000000000" type="10" limiting_length="255" never_null="true" id="16"/>
 		<field name="openedOn" uuid="F0010017000000000000000000000000" type="8" never_null="true" id="17"/>
 		<field name="closesOn" uuid="F0010018000000000000000000000000" type="8" never_null="true" id="18"/>
+		<field name="retired" uuid="F0010019000000000000000000000000" type="1" never_null="true" id="19"/>
 		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
 	</table>
 	<table name="Role" uuid="A0020000000000000000000000000000" id="2">
@@ -30,6 +31,7 @@
 		<field name="department" uuid="F0020004000000000000000000000000" type="10" limiting_length="255" never_null="true" id="4"/>
 		<field name="required" uuid="F0020005000000000000000000000000" type="1" never_null="true" id="5"/>
 		<field name="sortOrder" uuid="F0020006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="retired" uuid="F0020007000000000000000000000000" type="1" never_null="true" id="7"/>
 		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
 	</table>
 	<table name="Person" uuid="A0030000000000000000000000000000" id="3">
@@ -96,6 +98,7 @@
 		<field name="notes" uuid="F0070019000000000000000000000000" type="14" never_null="true" id="19"/>
 		<field name="geoSource" uuid="F0070020000000000000000000000000" type="10" limiting_length="255" never_null="true" id="20"/>
 		<field name="geocodedAt" uuid="F0070021000000000000000000000000" type="10" limiting_length="255" never_null="true" id="21"/>
+		<field name="retired" uuid="F0070022000000000000000000000000" type="1" never_null="true" id="22"/>
 		<primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
 	</table>
 	<table name="Booking" uuid="A0080000000000000000000000000000" id="8">
@@ -120,6 +123,7 @@
 		<field name="cancelReason" uuid="F0080019000000000000000000000000" type="10" limiting_length="255" never_null="true" id="19"/>
 		<field name="notes" uuid="F0080020000000000000000000000000" type="14" never_null="true" id="20"/>
 		<field name="revision" uuid="F0080021000000000000000000000000" type="4" never_null="true" id="21"/>
+		<field name="asPlayed" uuid="F0080022000000000000000000000000" type="21" blob_switch_size="2147483647" id="22"/>
 		<primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
 	</table>
 	<table name="Performance" uuid="A0090000000000000000000000000000" id="9">
@@ -153,6 +157,7 @@
 		<field name="weightKg" uuid="F0110007000000000000000000000000" type="6" never_null="true" id="7"/>
 		<field name="volumeM3" uuid="F0110008000000000000000000000000" type="6" never_null="true" id="8"/>
 		<field name="hireDay" uuid="F0110009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="retired" uuid="F0110010000000000000000000000000" type="1" never_null="true" id="10"/>
 		<primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
 	</table>
 	<table name="ManifestLine" uuid="A0120000000000000000000000000000" id="12">
@@ -181,6 +186,8 @@
 		<field name="qtyAllocated" uuid="F0140005000000000000000000000000" type="4" never_null="true" id="5"/>
 		<field name="qtyHired" uuid="F0140006000000000000000000000000" type="4" never_null="true" id="6"/>
 		<field name="qtyPacked" uuid="F0140007000000000000000000000000" type="4" never_null="true" id="7"/>
+		<field name="unitWeight" uuid="F0140008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<field name="unitVolume" uuid="F0140009000000000000000000000000" type="6" never_null="true" id="9"/>
 		<primary_key field_name="ID" field_uuid="F0140001000000000000000000000000"/>
 	</table>
 	<table name="Vehicle" uuid="A0150000000000000000000000000000" id="15">

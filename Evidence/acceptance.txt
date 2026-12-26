@@ -58,6 +58,73 @@ PASS correction issued from the dialog
 PASS rebuilding needs the word REBUILD [Nothing was changed. Type REBUILD to go ahead.]
 PASS the dialog fits its 1 fields [480 × 300]
 PASS cancelled rebuild changes nothing [35 bookings]
+PASS an empty venue is refused in the editor [Give the record a code, or a name to make one from.
+Give the venue a name and a town.
+The position is missing: look it up, or type latitude and longitude. Driving times depend on it.
+The number of seats must be between 1 and 5000.
+The stage width must be between 2 and 40.
+The stage depth must be between 2 and 40.]
+PASS on screen: 25-edit-venue [New venue]
+PASS a venue is created in the editor [Wherry Theatre]
+PASS the editor closed when its work was done [btn_venNew]
+PASS the new venue is ticked for comparison [Wherry Theatre is in the register.]
+PASS an item without a name is refused in the editor [Give the item a name.
+The weight of one piece, in kg, must be between 0.01 and 2000.
+The space for one piece, in m³, must be between 0.001 and 40.]
+PASS an item of stock is created in the editor [Tin moon, 1.8 m]
+PASS the editor closed when its work was done [btn_kitNew]
+PASS the item has a code of its department [Tin moon, 1.8 m is in the register.]
+PASS a person without a name is refused in the editor [Give the person a name.]
+PASS a person is created in the editor [Ignatius Bell]
+PASS the editor closed when its work was done [btn_perNew]
+PASS a production without a title is refused in the editor [Give the record a code, or a name to make one from.
+Give the production a title.
+The tour needs a first day, and a last day on or after it.]
+PASS a production is created in the editor [The Tin Moon]
+PASS the editor closed when its work was done [btn_showNew]
+PASS the new show is ready to be placed [from 2027/03/01]
+PASS its kit list is stored
+PASS on screen: 29-new-show-on-venues [Venues]
+PASS on screen: 26-edit-person [Ignatius Bell]
+PASS a contract is added in the editor [Ignatius Bell]
+PASS the new show is pencilled at the new venue
+PASS the pencil is selected [BK-0036]
+PASS and confirmed with calls and a packing list [Confirmed: 6 performances cast, packing list and trucks planned.]
+PASS three tours share the strip
+PASS on screen: 27-edit-production [The Tin Moon]
+PASS an understudy without a contract closes no gap, so nothing needs agreeing [The Tin Moon]
+PASS on screen: 28-edit-stock [Tin moon, 1.8 m]
+PASS on screen: 30-new-show-confirmed [Call board]
+PASS a shorter contract shows its effects first [Confirmed bookings change. Save again to go ahead.
+Kilkenny, 16–20 Mar 2027: 5 calls recast
+Delft, 6–10 Apr 2027: 5 calls recast]
+PASS on screen: 31-edit-person-effects [Emrys Calloway]
+PASS and is saved when agreed [Emrys Calloway]
+PASS the editor closed when its work was done [btn_perEdit]
+PASS the calls after the contract are gone [5 calls moved. Emrys Calloway is saved. 2 effects on confirmed bookings.]
+PASS kit in repair shows the shortages first [Confirmed bookings change. Save again to go ahead.
+Shrewsbury, 17–21 Feb 2027: 3 more pieces short
+King's Lynn, 23–27 Feb 2027: 3 more pieces short
+Canterbury, 2–6 Mar 2027: 3 more pieces short]
+PASS on screen: 32-edit-stock-effects [Line speaker]
+PASS and is saved when agreed [Line speaker]
+PASS the packing list is short [PL-0021 for Customs Quay Theatre, King's Lynn: open, 0 of 146 pieces ticked, 5 short]
+PASS somebody else saves first
+PASS a save over somebody else's change is stopped [Somebody else changed this record since you opened it. Nothing was saved. Open the current version and make your change there.]
+PASS on screen: 33-edit-conflict [Lemon Street Stage]
+PASS after reopening the change is saved [Lemon Street Stage]
+PASS the editor closed when its work was done [btn_venEdit]
+PASS both changes are kept
+PASS on screen: 34-edit-refused-deletion [Catherine Yard Theatre]
+PASS a venue with bookings is not deleted [Catherine Yard Theatre cannot be deleted: 2 bookings refer to it. Retire it instead: it stays in the records and is no longer offered.]
+PASS the editor closed when its work was done [btn_venEdit]
+PASS retired, it leaves the list and keeps its bookings [Catherine Yard Theatre is retired. It stays in the records and is no longer offered.]
+PASS find lists the new show, its kit and its lead [4]
+PASS find opens the editor
+PASS closing asks before typed work is lost [What you typed is not saved. Close again to discard it.]
+PASS find starts a new venue [New venue]
+PASS find opens a production on its route [Where every tour goes next]
+PASS on screen: 35-find-register [Find]
 PASS Packing list is issued [PK-0001]
 PASS Packing list PDF [Saved PK-0001 v1 Packing list.pdf, 2 pages]
 PASS Daily call sheet is issued [CS-0001]
@@ -75,9 +142,12 @@ PASS on screen: 12-blackout-board [Call board]
 PASS walkthrough step 2 [Canterbury fits without adjustments and is on the way.]
 PASS on screen: 13-blackout-venues [Venues]
 PASS on screen: 14-blackout-company [Company]
+PASS on screen: 36-blackout-edit-production [The Salt Road]
 PASS theme changes [Matinee]
 PASS on screen: 15-matinee-route [Route]
 PASS on screen: 16-matinee-money [Money]
+PASS on screen: 37-matinee-edit-venue [Tyne Green Playhouse]
 PASS theme changes [Ghostlight]
 PASS on screen: 17-ghostlight-load [Load]
-TOTAL 82 failed 0
+PASS on screen: 38-ghostlight-edit-person [Anneliese Dray]
+TOTAL 138 failed 0

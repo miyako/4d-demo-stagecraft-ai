@@ -134,15 +134,15 @@ Function totals($list : 4D.Entity) : Object
 		$o.required+=$line.qtyRequired
 		$o.packed+=$line.qtyPacked
 		$o.short+=$line.shortfall
-		$o.weight+=$line.qtyRequired*$line.asset.weightKg
-		$o.volume+=$line.qtyRequired*$line.asset.volumeM3
+		$o.weight+=$line.qtyRequired*$line.weightEach
+		$o.volume+=$line.qtyRequired*$line.volumeEach
 		$cat:=$o.byCategory.query("category = :1"; $line.asset.category).first()
 		If ($cat=Null)
 			$cat:={category: $line.asset.category; volume: 0; weight: 0; pieces: 0}
 			$o.byCategory.push($cat)
 		End if
-		$cat.volume+=$line.qtyRequired*$line.asset.volumeM3
-		$cat.weight+=$line.qtyRequired*$line.asset.weightKg
+		$cat.volume+=$line.qtyRequired*$line.volumeEach
+		$cat.weight+=$line.qtyRequired*$line.weightEach
 		$cat.pieces+=$line.qtyRequired
 	End for each
 	return $o
@@ -172,6 +172,7 @@ Function _load($listID : Integer; $vehicleID : Integer; $by : Text) : Object
 	$list.loadedOn:=cs.Fmt.me.today()
 	$list.loadedBy:=$by
 	cs.Db.me.save($list)
+	This.freeze($list)
 	$j:=$b.journey
 	If ($j#Null)
 		$j.vehicle:=$v
@@ -185,10 +186,16 @@ Function unload($listID : Integer) : Object
 	return cs.Db.me.atomic(This; This._unload; [$listID])
 
 Function _unload($listID : Integer) : Object
+	var $line : cs.PackingLineEntity
 	var $list : 4D.Entity:=ds.PackingList.get($listID)
 	cs.Db.me.require($list#Null; "This booking has no packing list.")
 	cs.Db.me.require($list.status="loaded"; "This list is not loaded.")
 	cs.Db.me.require($list.booking.startsOn>cs.Fmt.me.today(); "The get-in has begun: the load stays with the show.")
+	For each ($line; $list.lines)
+		$line.unitWeight:=0
+		$line.unitVolume:=0
+		cs.Db.me.save($line)
+	End for each
 	$list.vehicle:=Null
 	$list.status:="packed"
 	$list.loadedOn:=!00-00-00!
@@ -196,3 +203,65 @@ Function _unload($listID : Integer) : Object
 	cs.Db.me.save($list)
 	cs.Db.me.audit("PackingList"; $list.ID; "unloaded"; "loaded"; "packed"; $list.number)
 	return {listID: $list.ID}
+
+// Notes the weights a truck was loaded with, unless that has been done
+Function freeze($list : 4D.Entity)
+	var $line : cs.PackingLineEntity
+	For each ($line; $list.lines)
+		If (Not($line.isFrozen))
+			$line.unitWeight:=$line.asset.weightKg
+			$line.unitVolume:=$line.asset.volumeM3
+			cs.Db.me.save($line)
+		End if
+	End for each
+
+// ------------------------------------------------------------- after an edit
+// Lists that can still change: confirmed bookings whose truck has not been loaded, first date first
+Function openLists() : 4D.EntitySelection
+	return ds.PackingList.query("status in :1 and booking.status = :2 order by booking.startsOn"; ["open"; "packed"]; "confirmed")
+
+// Brings the open lists of a production in line with its kit list, for the equipment named.
+// Loaded lists stay as they were loaded; the answer says how many of those there are.
+Function syncKit($productionID : Integer; $assetIDs : Collection) : Integer
+	var $list : 4D.Entity
+	var $assetID; $qty : Integer
+	var $line : cs.PackingLineEntity
+	For each ($list; This.openLists().query("booking.productionID = :1"; $productionID).orderBy("booking.startsOn"))
+		For each ($assetID; $assetIDs)
+			$qty:=Num(ds.ManifestLine.query("productionID = :1 and assetID = :2"; $productionID; $assetID).sum("qty"))
+			$line:=ds.PackingLine.query("packingListID = :1 and assetID = :2"; $list.ID; $assetID).first()
+			If (($line=Null) && ($qty>0))
+				$line:=ds.PackingLine.new()
+				$line.packingListID:=$list.ID
+				$line.assetID:=$assetID
+			End if
+			If ($line#Null)
+				If (($qty=0) && ($line.qtyHired=0))
+					cs.Db.me.drop(ds.PackingLine.query("ID = :1"; $line.ID))
+				Else
+					$line.qtyRequired:=$qty
+					This._allot($line; $list.booking)
+				End if
+			End if
+		End for each
+		This._refresh($list.ID)
+	End for each
+	return ds.PackingList.query("status = :1 and booking.status = :2 and booking.productionID = :3"; "loaded"; "confirmed"; $productionID).length
+
+// Shares out an item again after the number in stock has changed
+Function recount($assetID : Integer)
+	var $list : 4D.Entity
+	var $line : cs.PackingLineEntity
+	For each ($list; This.openLists().query("lines.assetID = :1"; $assetID).orderBy("booking.startsOn"))
+		For each ($line; ds.PackingLine.query("packingListID = :1 and assetID = :2"; $list.ID; $assetID))
+			This._allot($line; $list.booking)
+		End for each
+		This._refresh($list.ID)
+	End for each
+
+// What stock can give, after what is already hired; ticks never exceed what is there
+Function _allot($line : cs.PackingLineEntity; $b : cs.BookingEntity)
+	var $f : cs.Fmt:=cs.Fmt.me
+	$line.qtyAllocated:=$f.most(0; $f.least($line.qtyRequired-$line.qtyHired; This.free(ds.Asset.get($line.assetID); $b)))
+	$line.qtyPacked:=$f.least($line.qtyPacked; $f.least($line.qtyRequired; $line.qtyAllocated+$line.qtyHired))
+	cs.Db.me.save($line)

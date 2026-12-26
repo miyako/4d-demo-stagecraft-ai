@@ -1,8 +1,8 @@
 // Venue suitability and side-by-side comparison.
 shared singleton Class constructor()
 
-// Technical fit of a production on a stage: [{label; need; has; level}] level ok, warn or block
-Function fit($p : 4D.Entity; $v : cs.VenueEntity) : Collection
+// Technical fit of a production on a stage, saved or still being typed: [{label; need; has; level}] level ok, warn or block
+Function fit($p : 4D.Entity; $v : Object) : Collection
 	var $f : cs.Fmt:=cs.Fmt.me
 	return [\
 		{label: "Stage width"; need: $f.dec($p.stageW)+" m"; has: $f.dec($v.stageW)+" m"; level: $v.stageW>=$p.stageW ? "ok" : "block"}; \

@@ -21,6 +21,17 @@ Function get dealText() : Text
 Function get label() : Text
 	return This.number+" · "+This.venue.name+", "+This.venue.city
 
+// The house and running times that apply: as they were on the night once the booking is closed,
+// so that later changes to the venue or the production leave it alone.
+Function get terms() : Object
+	var $v; $p : 4D.Entity
+	If (This.asPlayed#Null)
+		return This.asPlayed
+	End if
+	$v:=This.venue
+	$p:=This.production
+	return {seats: $v.capacity; getInFrom: $v.getInFrom; loading: $v.loading; runMinutes: $p.runMinutes; intervalMinutes: $p.intervalMinutes; getInHours: $p.getInHours; getOutHours: $p.getOutHours}
+
 Function get packingList() : cs.PackingListEntity
 	return This.packingLists.query("status # :1"; "released").first()
 
