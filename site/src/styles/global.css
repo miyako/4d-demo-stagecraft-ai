@@ -1,0 +1,15 @@
+:root { --ink:#2b1a1d; --muted:#6d5a56; --paper:#f4ede3; --card:#fffcf7; --line:#e0d3c2; --bar:#561325; --night:#140c0f; --amber:#f6b34e; --salt:#a3364f; --mid:#2a7a77; --green:#2f7d54; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.15; text-wrap:balance; margin:0 0 .5em; }
+h2 { font-size:clamp(1.8rem,3.6vw,2.7rem); }
+h3 { font-size:1.25rem; }
+p { margin:0 0 1em; max-width:62ch; }
+a { color:var(--salt); }
+img { display:block; max-width:100%; height:auto; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+.shot { border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:0 14px 40px rgba(60,20,25,.14); }
+figure { margin:0; } figcaption { color:var(--muted); font-size:.9rem; padding-top:.7em; }
+:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

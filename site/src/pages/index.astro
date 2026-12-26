@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../art/hero.jpg';
+import dock from '../art/dock.jpg';
+import route from '../art/doc-route.png';
+import settlement from '../art/doc-settlement.png';
+import packing from '../art/doc-packing.png';
+import comparison from '../art/doc-comparison.png';
+const sheets = [[route, 'Tour book: the route'], [settlement, 'Venue settlement'], [packing, 'Packing list'], [comparison, 'Venue comparison']];
+const shots = import.meta.glob('../../../docs/screenshots/*.png', { eager: true });
+const shot = (n) => shots[`../../../docs/screenshots/${n}.png`].default;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = 'https://github.com/miyako/4d-demo-stagecraft-ai';
+const stops = [
+  { id: 'route', town: 'The route', line: 0, from: 1, span: 3 },
+  { id: 'fit', town: 'Will it fit?', line: 1, from: 3, span: 3 },
+  { id: 'cast', town: 'Who plays?', line: 0, from: 5, span: 3 },
+  { id: 'truck', town: 'The truck', line: 1, from: 7, span: 3 },
+  { id: 'money', town: 'The money', line: 0, from: 9, span: 3 },
+  { id: 'paper', town: 'The paper', line: 1, from: 11, span: 3 },
+];
+const themes = [['12-blackout-board', 'Blackout'], ['15-matinee-route', 'Matinee'], ['17-ghostlight-load', 'Ghostlight']];
+const papers = [
+  ['TB-0001-v1-Tour-book', 'Tour book', '10 pages: cover, route map, a page for every week, the company list'],
+  ['ST-0016-v2-Venue-settlement', 'Venue settlement', 'Version 2, with the reason for the correction'],
+  ['PK-0001-v1-Packing-list', 'Packing list', 'The truck, five departments, tick boxes, signatures'],
+  ['VC-0001-v1-Venue-comparison', 'Venue comparison', 'Three stages at one scale'],
+  ['CS-0001-v1-Daily-call-sheet', 'Daily call sheet', 'Running order, and who is called when'],
+];
+---
+<Base title="Stagecraft: a touring theatre, on one strip" description="Stagecraft is a native 4D desktop application for touring theatre companies: route, venues, cast, packing lists, settlements and tour book.">
+  <header class="hero">
+    <Image src={hero} alt="Illustration: a model theatre with a white road leading to a harbour cottage, and a small lorry beside it" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" />
+    <div class="wrap words">
+      <p class="name">Stagecraft</p>
+      <h1>Two shows on the road. Thirteen weeks. One truck too small.</h1>
+      <p>A desktop application for touring theatre companies, built natively in 4D. It knows which week is not ready, and why.</p>
+      <p class="go"><a class="btn" href={repo}>Get the project</a><a class="btn ghost" href={`${base}/Stagecraft-brochure.pdf`}>Brochure, PDF</a></p>
+    </div>
+  </header>
+
+  <nav class="strip" aria-label="Sections">
+    <div class="wrap lines">
+      {stops.map((s) => <a href={`#${s.id}`} class={s.line ? 'mid' : 'salt'} style={`grid-column:${s.from}/span ${s.span}`}>{s.town}</a>)}
+    </div>
+  </nav>
+
+  <main>
+    <section id="route" class="wrap">
+      <h2>The whole season stays on top</h2>
+      <p>People on tour think in weeks and towns, not in modules. Each block on the strip is a week: pale is over, solid is confirmed, dashed is a pencil. Click one and all nine pages are about that week.</p>
+      <figure><div class="shot"><Image src={shot('02-next-week-not-ready')} alt="Call board for Hexham with five cue lights, the running order of the day and a list of open decisions" widths={[700, 1320]} sizes="(max-width:1180px) 100vw, 1130px" /></div>
+      <figcaption>Hexham, next week. Five cue lights answer one question: can we open?</figcaption></figure>
+    </section>
+
+    <section id="fit" class="wrap split">
+      <div>
+        <h2>Three stages, one scale</h2>
+        <p>The dashed box is the set. In Lewes it hangs over the edge, so the booking is refused, in words: the show needs 10.0 m, the venue has 9.0 m.</p>
+        <p>Canterbury fits. Confirming it writes the performances, sixty calls, the packing list and the truck movements in one transaction, and lets the Lewes pencil go. If any part fails, none of it happened.</p>
+      </div>
+      <figure><div class="shot"><Image src={shot('03-venue-comparison')} alt="Venue comparison with three stage plans" widths={[700, 1320]} sizes="(max-width:900px) 100vw, 700px" /></div></figure>
+    </section>
+
+    <section id="cast" class="wrap split flip">
+      <div>
+        <h2>The lead has laryngitis</h2>
+        <p>Record the absence and the understudies move up, for each of the four performances. If the understudy already plays a smaller part, somebody else takes that one. If nobody can, the gap stays visible until you engage a relief.</p>
+      </div>
+      <figure><div class="shot"><Image src={shot('06-company-cover')} alt="Matrix of people and days: three red cells for the absent lead, three amber cells for the understudy" widths={[700, 1320]} sizes="(max-width:900px) 100vw, 700px" /></div></figure>
+    </section>
+
+    <section id="truck" class="night">
+      <Image class="back" src={dock} alt="" widths={[900, 1600, 2400]} sizes="100vw" />
+      <div class="wrap split">
+        <div>
+          <h2>146 pieces, 39.7 cubic metres</h2>
+          <p>Nine radio packs are needed. Three are in repair and the other tour has six, so two are hired. The list closes when everything is ticked.</p>
+          <p>Juno, the 12-tonne, holds 38. Bertha it is.</p>
+        </div>
+        <figure><div class="shot"><Image src={shot('07-load')} alt="Packing list and a drawing of the truck filled by department" widths={[700, 1320]} sizes="(max-width:900px) 100vw, 700px" /></div></figure>
+      </div>
+    </section>
+
+    <section id="money" class="wrap split flip">
+      <div>
+        <h2>Perth owes £20,585.84</h2>
+        <p>£12,500 or 70% of the net, whichever is greater. The settlement walks from the takings to the amount due in the order of the contract.</p>
+        <p>A late recharge does not change the statement you sent. It makes version 2, with a reason, and version 1 stays on file.</p>
+      </div>
+      <figure><div class="shot"><Image src={shot('08-money-corrected')} alt="Settlement as a waterfall chart beside returns and budget" widths={[700, 1320]} sizes="(max-width:900px) 100vw, 700px" /></div></figure>
+    </section>
+
+    <section id="paper" class="wrap">
+      <h2>Paper for the stage door</h2>
+      <p>Each document is a frozen snapshot with a number, a version and a checksum. These were written by the application.</p>
+      <div class="sheets">{sheets.map(([i, t]) => <Image src={i} alt={`${t}, a page of the sample PDF`} widths={[300, 600]} sizes="(max-width:900px) 45vw, 270px" />)}</div>
+      <ul class="papers">
+        {papers.map(([f, t, d]) => <li><a href={`${base}/samples/${f}.pdf`}>{t}</a><span>{d}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="wrap">
+      <h2>House lights or blackout</h2>
+      <p>Three theme families, each light and dark. Print always uses the same ink.</p>
+      <div class="three">
+        {themes.map(([f, t]) => <figure><div class="shot"><Image src={shot(f)} alt={`${t} theme`} widths={[500, 1000]} sizes="(max-width:900px) 100vw, 370px" /></div><figcaption>{t}</figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="wrap facts">
+      <div>
+        <h2>Checked, and what was not</h2>
+        <p>4D compiles the project without a message. 184 automated checks pass on a fresh data file, 82 more in the running application, and 6 after closing and opening it again. The four public services were called live.</p>
+        <p>The acceptance run calls the functions behind the buttons; nobody has clicked through it with a real mouse on record. It was tested on macOS for one user. <a href={`${repo}/blob/main/docs/LIMITATIONS.md`}>All limitations</a>.</p>
+      </div>
+      <div>
+        <h2>Open it</h2>
+        <p>You need 4D 21.3 or later. No plug-ins, no server, no keys.</p>
+        <pre><code>git clone {repo}.git</code></pre>
+        <p>Open <code>Project/Stagecraft.4DProject</code> and create a data file. The season builds itself in seconds. Press <b>Walkthrough</b>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <p>Lantern Lane Theatre Company, its people, venues and figures are invented. Holidays from <a href="https://date.nager.at">Nager.Date</a>, weather from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+    <p>Built by Claude Code. Illustrations made with Seedream 4.5 through OpenRouter; screenshots and PDFs come from the application. <a href={repo}>Source and documentation</a></p>
+  </div></footer>
+</Base>
+<style>
+  .hero { position:relative; background:var(--night); color:#fff6ec; min-height:min(88vh,820px); display:flex; align-items:flex-end; overflow:hidden; }
+  .hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,6,8,.9),rgba(12,6,8,.62) 38%,rgba(12,6,8,0) 66%),linear-gradient(0deg,rgba(12,6,8,.7),transparent 45%); }
+  .words { position:relative; z-index:1; width:100%; padding-bottom:64px; padding-top:64px; }
+  .words h1 { font-size:clamp(2.3rem,5.2vw,4.3rem); max-width:12ch; }
+  .words p { max-width:40ch; font-size:1.15rem; }
+  .name { font-family:Georgia,serif; font-weight:bold; color:var(--amber); }
+  .go { display:flex; gap:12px; flex-wrap:wrap; margin:1.6em 0 0; }
+  .btn { background:var(--amber); color:#2b1206; padding:.7em 1.3em; border-radius:8px; font-weight:600; font-size:1rem; text-decoration:none; }
+  .btn.ghost { background:rgba(20,10,12,.6); color:#fff6ec; box-shadow:inset 0 0 0 1.5px rgba(255,246,236,.6); }
+  .strip { position:sticky; top:0; z-index:5; background:#eadfd1; border-bottom:1px solid var(--line); }
+  .lines { display:grid; grid-template-columns:repeat(13,1fr); gap:4px 6px; padding-top:8px; padding-bottom:8px; }
+  .lines a { color:#fff; text-decoration:none; font-size:.82rem; font-weight:600; padding:3px 10px; border-radius:4px; white-space:nowrap; }
+  .salt { background:var(--salt); grid-row:1; } .mid { background:var(--mid); grid-row:2; }
+  .lines a:hover { filter:brightness(1.12); }
+  main > section { padding-top:88px; padding-bottom:24px; }
+  section > figure { margin-top:32px; }
+  .split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:48px; align-items:center; }
+  .flip > div:first-child { order:2; } .flip { grid-template-columns:minmax(0,8fr) minmax(0,5fr); }
+  .night { position:relative; background:var(--night); color:#f5ece6; margin-top:88px; padding:88px 0 !important; overflow:hidden; }
+  .night .back { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.34; }
+  .night .split { position:relative; } .night .shot { border-color:#3c3134; }
+  .sheets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-top:28px; } .sheets img { border:1px solid var(--line); background:#fff; }
+  .papers { list-style:none; margin:24px 0 0; padding:0; border-top:1px solid var(--line); }
+  .papers li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:24px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .papers a { font-family:Georgia,serif; font-weight:bold; font-size:1.15rem; } .papers span { color:var(--muted); }
+  .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:24px; }
+  .facts { display:grid; grid-template-columns:1fr 1fr; gap:48px; } .facts > div { min-width:0; } .facts h2 { font-size:1.7rem; }
+  pre { background:var(--night); color:#f5ece6; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.85rem; }
+  footer { background:var(--bar); color:#f0dcd9; margin-top:80px; padding:36px 0 24px; font-size:.92rem; } footer p { max-width:85ch; } footer a { color:#fff; }
+  @media (max-width:900px) {
+    .split,.flip,.three,.facts { grid-template-columns:minmax(0,1fr); gap:28px; } .flip > div:first-child { order:0; }
+    .sheets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    main > section { padding-top:60px; }
+    .lines { display:flex; overflow-x:auto; } .papers li { grid-template-columns:1fr; gap:2px; }
+    .hero::after { background:linear-gradient(0deg,rgba(12,6,8,.94) 25%,rgba(12,6,8,.35)); }
+  }
+</style>

@@ -1,0 +1,1594 @@
+{
+ "fetchedAt": "2026-12-26T15:26:55Z",
+ "source": "https://overpass-api.de/api/interpreter",
+ "sets": [
+  {
+   "venue": "HEXH",
+   "body": {
+    "version": 0.6,
+    "generator": "Overpass API via overpass-rust v.0.3.6",
+    "osm3s": {
+     "timestamp_osm_base": "2026-12-26T15:25:51Z",
+     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+     {
+      "type": "node",
+      "id": 472477312,
+      "lat": 54.970853,
+      "lon": -2.0995747,
+      "tags": {
+       "amenity": "cafe",
+       "fixme": "Check extant",
+       "name": "The Gallery Cafe",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "node",
+      "id": 2569835931,
+      "lat": 54.9701246,
+      "lon": -2.1031654,
+      "tags": {
+       "addr:city": "Hexham",
+       "addr:postcode": "NE46 3LT",
+       "addr:street": "Beaumont Street",
+       "fhrs:id": "287212",
+       "name": "Beaumont Hotel",
+       "tourism": "hotel",
+       "website": "https://thebeaumonthexham.co.uk/"
+      }
+     },
+     {
+      "type": "node",
+      "id": 7986176295,
+      "lat": 54.9720275,
+      "lon": -2.1129422,
+      "tags": {
+       "name": "Burnhouse",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 349113818,
+      "center": {
+       "lat": 54.9721405,
+       "lon": -2.094888
+      },
+      "nodes": [
+       3550481612,
+       3550481613,
+       3550481614,
+       3550481620,
+       3550481615,
+       3550481616,
+       3550481617,
+       3550481612
+      ],
+      "tags": {
+       "addr:city": "Hexham",
+       "addr:postcode": "NE46 1EZ",
+       "addr:street": "Station Road",
+       "amenity": "pub",
+       "building": "yes",
+       "check_date": "2024-02-19",
+       "name": "The Station Inn",
+       "phone": "+44 1434 603155",
+       "tourism": "guest_house",
+       "website": "https://www.stationinnhexham.co.uk/",
+       "wikidata": "Q79683997"
+      }
+     },
+     {
+      "type": "way",
+      "id": 515085383,
+      "center": {
+       "lat": 54.9700272,
+       "lon": -2.0976968
+      },
+      "nodes": [
+       7248313526,
+       7248313525,
+       5031137578,
+       3551123211,
+       3551123206,
+       14096121042,
+       7248313526
+      ],
+      "tags": {
+       "addr:city": "Hexham",
+       "addr:postcode": "NE46 1PS",
+       "addr:street": "Priestpopple",
+       "building": "yes",
+       "fhrs:id": "287227",
+       "name": "County Hotel",
+       "tourism": "hotel",
+       "wikidata": "Q26294438"
+      }
+     },
+     {
+      "type": "way",
+      "id": 1135417640,
+      "center": {
+       "lat": 54.9746924,
+       "lon": -2.099108
+      },
+      "nodes": [
+       9985902205,
+       10583937835,
+       10583937836,
+       10583937837,
+       13672619646,
+       9985902205
+      ],
+      "tags": {
+       "addr:city": "Hexham",
+       "addr:country": "GB",
+       "addr:postcode": "NE46 3PJ",
+       "brand": "Travelodge",
+       "brand:wikidata": "Q9361374",
+       "building": "yes",
+       "fhrs:id": "1532568",
+       "internet_access": "wlan",
+       "internet_access:fee": "customers",
+       "internet_access:ssid": "Travelodge WiFi",
+       "name": "Travelodge",
+       "not:addr:postcode": "NE46 3BS",
+       "tourism": "hotel",
+       "website": "https://www.travelodge.co.uk/hotels/696/Hexham-hotel"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "venue": "DURH",
+   "body": {
+    "version": 0.6,
+    "generator": "Overpass API via overpass-rust v.0.3.7",
+    "osm3s": {
+     "timestamp_osm_base": "2026-12-26T15:25:51Z",
+     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+     {
+      "type": "node",
+      "id": 9661402779,
+      "lat": 54.7757481,
+      "lon": -1.5715063,
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 3JN",
+       "fhrs:id": "303394",
+       "name": "Durham Marriott Hotel Royal County",
+       "operator": "Marriot",
+       "short_name": "The Marriot Hotel",
+       "tourism": "hotel",
+       "wikidata": "Q111368172"
+      }
+     },
+     {
+      "type": "node",
+      "id": 9661402780,
+      "lat": 54.7750179,
+      "lon": -1.5702054,
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 3HL",
+       "brand": "Hotel Indigo",
+       "brand:wikidata": "Q5911596",
+       "fhrs:id": "1040874",
+       "name": "Hotel Indigo Durham",
+       "not:addr:postcode": "DH1 3HP",
+       "payment:american_express": "yes",
+       "payment:diners_club": "yes",
+       "payment:discover_card": "yes",
+       "payment:mastercard": "yes",
+       "payment:visa": "yes",
+       "phone": "+44 191 3293535",
+       "start_date": "20/03/2018",
+       "tourism": "hotel",
+       "website": "https://www.ihg.com/hotelindigo/hotels/gb/en/durham/mmedh/hoteldetail",
+       "wheelchair": "yes",
+       "wikidata": "Q111368173"
+      }
+     },
+     {
+      "type": "node",
+      "id": 10537980258,
+      "lat": 54.7759059,
+      "lon": -1.5805513,
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 4PS",
+       "fhrs:id": "687799",
+       "name": "Castle View Guest House",
+       "tourism": "guest_house",
+       "wikidata": "Q111873765"
+      }
+     },
+     {
+      "type": "node",
+      "id": 14235414176,
+      "lat": 54.7739287,
+      "lon": -1.5699036,
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 3AW",
+       "addr:street": "Court Lane",
+       "name": "Sanctuary Knocker",
+       "tourism": "apartment"
+      }
+     },
+     {
+      "type": "way",
+      "id": 22712593,
+      "center": {
+       "lat": 54.7754786,
+       "lon": -1.5703379
+      },
+      "nodes": [
+       243595432,
+       5562852575,
+       5562852577,
+       5562852578,
+       5562852580,
+       5562852579,
+       5562852576,
+       243595546,
+       243595627,
+       243595973,
+       243595738,
+       243595432
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:housenumber": "52",
+       "addr:postcode": "DH1 3HN",
+       "addr:street": "Old Elvet",
+       "building": "yes",
+       "name": "52 Old Elvet",
+       "tourism": "apartment",
+       "website": "https://www.52oldelvet.com/",
+       "wikidata": "Q26414591"
+      }
+     },
+     {
+      "type": "way",
+      "id": 34136253,
+      "center": {
+       "lat": 54.7804849,
+       "lon": -1.5771794
+      },
+      "nodes": [
+       6165484679,
+       2595752158,
+       2595752156,
+       8504684372,
+       8504684373,
+       2595752159,
+       2595752161,
+       8504684370,
+       8504684371,
+       8504684369,
+       8504684368,
+       2595752164,
+       8504684367,
+       391426651,
+       391426646,
+       7897540861,
+       391426644,
+       7897540862,
+       391426649,
+       2595752138,
+       2595752142,
+       2595752144,
+       8504675622,
+       2595752145,
+       391426650,
+       2595752149,
+       2595752151,
+       2595752153,
+       6165484678,
+       8504643916,
+       6165484679
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 5TA",
+       "addr:street": "Framwellgate Waterside",
+       "brand": "Radisson Blu",
+       "brand:wikidata": "Q7281341",
+       "building": "commercial",
+       "fhrs:id": "303289",
+       "name": "Radisson Blu",
+       "operator": "SAS",
+       "source:addr": "FHRS Open Data",
+       "tourism": "hotel",
+       "website": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-durham",
+       "wikidata": "Q111368171"
+      }
+     },
+     {
+      "type": "way",
+      "id": 78518678,
+      "center": {
+       "lat": 54.779393,
+       "lon": -1.5625057
+      },
+      "nodes": [
+       921381065,
+       921381212,
+       11001975962,
+       11001975961,
+       11001975960,
+       11001975963,
+       11001975958,
+       11001975959,
+       921381087,
+       921380950,
+       8617317711,
+       8617395387,
+       8617395386,
+       8617395385,
+       921381279,
+       8617395384,
+       8617395383,
+       8617395382,
+       921380995,
+       11001975964,
+       921381578,
+       921381474,
+       921381065
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 1LJ",
+       "brand": "Travelodge",
+       "brand:wikidata": "Q9361374",
+       "building": "train_station",
+       "fhrs:id": "303453",
+       "internet_access": "wlan",
+       "internet_access:fee": "customers",
+       "internet_access:ssid": "Travelodge WiFi",
+       "name": "Travelodge",
+       "ref:GB:uprn": "200003216699",
+       "source:addr": "FHRS data",
+       "tourism": "hotel",
+       "website": "https://www.travelodge.co.uk/hotels/204/Durham-hotel",
+       "wikidata": "Q26455143",
+       "wikimedia_commons": "File:Former Gilesgate Railway Station, Durham (now a hotel) - geograph.org.uk - 96459.jpg"
+      }
+     },
+     {
+      "type": "way",
+      "id": 108746382,
+      "center": {
+       "lat": 54.775789,
+       "lon": -1.5814293
+      },
+      "nodes": [
+       1246877398,
+       1246877061,
+       1246876796,
+       1246877135,
+       1246877398
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:housenumber": "11",
+       "addr:postcode": "DH1 4PS",
+       "addr:street": "Crossgate",
+       "building": "hotel",
+       "name": "The Georgian Town House",
+       "phone": "+44 191 386 8070",
+       "tourism": "guest_house",
+       "website": "https://www.thegeorgiantownhousedurham.co.uk/",
+       "wikidata": "Q26453456"
+      }
+     },
+     {
+      "type": "way",
+      "id": 192357103,
+      "center": {
+       "lat": 54.7790866,
+       "lon": -1.575519
+      },
+      "nodes": [
+       2029152983,
+       2029152974,
+       2029152967,
+       2029152971,
+       2029152957,
+       2029152964,
+       8927523558,
+       8927523559,
+       2029152983
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:postcode": "DH1 1SQ",
+       "addr:street": "Freemans Place",
+       "brand": "Premier Inn",
+       "brand:wikidata": "Q2108626",
+       "building": "yes",
+       "fhrs:id": "303286",
+       "internet_access": "wlan",
+       "internet_access:fee": "customers",
+       "internet_access:operator": "Virgin Media",
+       "internet_access:ssid": "Premier Inn Free Wi-Fi",
+       "name": "Premier Inn, Durham City Centre (Walkergate)",
+       "operator": "Premier Inn",
+       "ref:GB:uprn": "10013823971",
+       "tourism": "hotel",
+       "website": "https://www.premierinn.com/gb/en/hotels/england/county-durham/durham/durham-city-centre-walkergate.html"
+      }
+     },
+     {
+      "type": "way",
+      "id": 340285877,
+      "center": {
+       "lat": 54.773802,
+       "lon": -1.5803988
+      },
+      "nodes": [
+       3475001207,
+       3475001211,
+       3475001210,
+       3475001205,
+       3475001207
+      ],
+      "tags": {
+       "addr:city": "Durham",
+       "addr:housenumber": "40",
+       "addr:postcode": "DH1 4QP",
+       "addr:street": "South Street",
+       "building": "house",
+       "fhrs:id": "1003123",
+       "house": "terraced",
+       "name": "Forty Winks Guest House",
+       "note": "Re-opened (survey Nov 22)",
+       "source:postcode": "FHRS data",
+       "tourism": "guest_house"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "venue": "KLYN",
+   "body": {
+    "version": 0.6,
+    "generator": "Overpass API via overpass-rust v.0.3.6",
+    "osm3s": {
+     "timestamp_osm_base": "2026-12-26T15:25:51Z",
+     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+     {
+      "type": "way",
+      "id": 295593275,
+      "center": {
+       "lat": 52.7530807,
+       "lon": 0.3930566
+      },
+      "nodes": [
+       2993330432,
+       2993330533,
+       2993330534,
+       2993330535,
+       8065536681,
+       8065536680,
+       8065536679,
+       8065536678,
+       2993330536,
+       8065536677,
+       2993330537,
+       2993330538,
+       2993330539,
+       2993330540,
+       2993330541,
+       2993330432
+      ],
+      "tags": {
+       "addr:city": "King's Lynn",
+       "addr:postcode": "PE30 1RD",
+       "addr:street": "Kings Staithe Square",
+       "building": "hotel",
+       "fhrs:id": "1899513",
+       "name": "Bank House Hotel",
+       "source:addr": "FHRS Open Data",
+       "tourism": "hotel"
+      }
+     },
+     {
+      "type": "way",
+      "id": 865314605,
+      "center": {
+       "lat": 52.7557422,
+       "lon": 0.3933228
+      },
+      "nodes": [
+       8065536682,
+       8065536683,
+       8065536684,
+       8065536685,
+       8065536686,
+       8065536687,
+       8065536688,
+       8065536689,
+       11656228043,
+       8065536690,
+       8065536691,
+       8065536692,
+       8065536693,
+       8065536682
+      ],
+      "tags": {
+       "addr:city": "King's Lynn",
+       "addr:country": "GB",
+       "addr:county": "Norfolk",
+       "addr:postcode": "PE30 1EZ",
+       "addr:street": "King Street",
+       "amenity": "pub",
+       "brand": "Wetherspoon",
+       "brand:wikidata": "Q6109362",
+       "building": "yes",
+       "changing_table": "yes",
+       "diet:vegan": "yes",
+       "diet:vegetarian": "yes",
+       "dog": "no",
+       "fhrs:id": "136699",
+       "food": "yes",
+       "name": "Globe Hotel",
+       "note": "Has places to change<br>Has room hire<br>Has TV screens<br>Has meeting facilites",
+       "outdoor_seating": "yes",
+       "payment:cash": "yes",
+       "payment:credit_cards": "yes",
+       "payment:debit_cards": "yes",
+       "payment:mastercard": "yes",
+       "payment:visa": "yes",
+       "phone": "+44 1553 668000",
+       "real_ale": "yes",
+       "rooms": "37",
+       "toilets": "yes",
+       "toilets:access": "customers",
+       "tourism": "hotel",
+       "website": "https://www.jdwetherspoon.com/pubs/globe-hotel-kings-lynn/",
+       "website:menu": "https://order.jdwetherspoon.com/venue/jdw/2520/menus",
+       "wheelchair": "yes"
+      }
+     },
+     {
+      "type": "relation",
+      "id": 2913621,
+      "center": {
+       "lat": 52.7560845,
+       "lon": 0.3956085
+      },
+      "members": [
+       {
+        "type": "way",
+        "ref": 220328132,
+        "role": "outer"
+       },
+       {
+        "type": "way",
+        "ref": 219481807,
+        "role": "inner"
+       }
+      ],
+      "tags": {
+       "addr:city": "King's Lynn",
+       "addr:housenumber": "5-6",
+       "addr:postcode": "PE30 1JS",
+       "addr:street": "Tuesday Market Place",
+       "building": "yes",
+       "fhrs:id": "61452",
+       "internet_access": "wlan",
+       "name": "The Duke's Head",
+       "tourism": "hotel",
+       "type": "multipolygon",
+       "website": "https://www.suryahotels.co.uk/thedukeshead/"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "venue": "CANT",
+   "body": {
+    "version": 0.6,
+    "generator": "Overpass API via overpass-rust v.0.3.6",
+    "osm3s": {
+     "timestamp_osm_base": "2026-12-26T15:25:51Z",
+     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+     {
+      "type": "node",
+      "id": 29990232,
+      "lat": 51.2769373,
+      "lon": 1.0852636,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:district": "Kent",
+       "addr:housenumber": "63",
+       "addr:postcode": "CT1 1TU",
+       "addr:street": "Ivy Lane",
+       "brand": "Travelodge",
+       "brand:wikidata": "Q9361374",
+       "fhrs:id": "1102926",
+       "internet_access": "wlan",
+       "internet_access:fee": "customers",
+       "internet_access:ssid": "Travelodge WiFi",
+       "name": "Travelodge Chaucer Central",
+       "not:addr:postcode": "CT1 1TT",
+       "note": "FHRS postcode disagrees with website as of Oct 2017",
+       "old_name": "The Chaucer Hotel",
+       "tourism": "hotel",
+       "website": "https://www.travelodge.co.uk/hotels/499/Canterbury-Chaucer-Central-hotel",
+       "wheelchair": "yes"
+      }
+     },
+     {
+      "type": "node",
+      "id": 75803692,
+      "lat": 51.2767244,
+      "lon": 1.0791045,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "34",
+       "addr:postcode": "CT1 2UD",
+       "addr:street": "Watling Street",
+       "check_date": "2025-06-21",
+       "fhrs:id": "1827549",
+       "name": "The Coach House",
+       "phone": "+44 1227 784324",
+       "source:addr:postcode": "http://www.coachhouse-canterbury.co.uk/",
+       "source:phone": "http://www.coachhouse-canterbury.co.uk/",
+       "tourism": "guest_house",
+       "website": "http://www.coachhouse-canterbury.co.uk/"
+      }
+     },
+     {
+      "type": "node",
+      "id": 361405352,
+      "lat": 51.2873351,
+      "lon": 1.0819983,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "100",
+       "addr:postcode": "CT2 7JL",
+       "addr:street": "St. Stephen's Road",
+       "contact:phone": "+44 1227 767644",
+       "contact:website": "http://www.st-stephens.fsnet.co.uk/",
+       "fhrs:id": "1102892",
+       "name": "St. Stephens Guest House",
+       "source:addr": "FHRS Open Data",
+       "source:addr:postcode": "http://www.st-stephens.fsnet.co.uk/",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "node",
+      "id": 5225029789,
+      "lat": 51.2812705,
+      "lon": 1.0779221,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "6",
+       "addr:postcode": "CT1 2BP",
+       "addr:street": "St. Peter's Lane",
+       "contact:phone": "+44 1227 761836",
+       "contact:website": "http://www.whitehousecanterbury.co.uk/",
+       "fhrs:id": "1102934",
+       "name": "The White House",
+       "tourism": "guest_house",
+       "wikidata": "Q26534992"
+      }
+     },
+     {
+      "type": "node",
+      "id": 5372629264,
+      "lat": 51.2748719,
+      "lon": 1.0796783,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:postcode": "CT1 2YA",
+       "addr:street": "Rhodaus Town",
+       "check_date": "2026-05-26",
+       "email": "palamoncourt@crm-students.com",
+       "internet_access": "wlan",
+       "name": "Palamon Court",
+       "opening_hours": "24/7",
+       "operator": "CRM Students",
+       "tourism": "apartment",
+       "website": "https://www.crm-students.com/crm-accommodation/canterbury/palamon-court/"
+      }
+     },
+     {
+      "type": "node",
+      "id": 10771805205,
+      "lat": 51.2780788,
+      "lon": 1.0782398,
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "9a",
+       "tourism": "apartment"
+      }
+     },
+     {
+      "type": "way",
+      "id": 151706139,
+      "center": {
+       "lat": 51.2782992,
+       "lon": 1.0843128
+      },
+      "nodes": [
+       1645494619,
+       1645494631,
+       29379314,
+       1645494596,
+       1645494594,
+       1645494621,
+       1645494619
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "5-9",
+       "addr:postcode": "CT1 2HG",
+       "addr:street": "Burgate",
+       "amenity": "pub",
+       "brand": "Wetherspoon",
+       "brand:wikidata": "Q6109362",
+       "building": "yes",
+       "check_date": "2025-02-08",
+       "dog": "no",
+       "fhrs:id": "1102636",
+       "food": "yes",
+       "internet_access": "wlan",
+       "internet_access:fee": "no",
+       "name": "The Thomas Ingoldsby",
+       "note": "This pub has plug in sockets for charging phones and laptops.",
+       "opening_hours": "Mo-Th 08:00-00:00; Fr 08:00-00:00; Sa 00:00-01:00,08:00-00:00; Su 00:00-01:00,08:00-00:00",
+       "phone": "+44 1227 463339",
+       "real_ale": "yes",
+       "rooms": "13",
+       "smoking": "outside",
+       "source": "Bing",
+       "tourism": "hotel",
+       "website": "https://www.jdwetherspoon.com/pubs/the-thomas-ingoldsby-canterbury/",
+       "website:menu": "https://order.jdwetherspoon.com/venue/jdw/291/menus",
+       "wheelchair": "yes",
+       "wikidata": "Q88916141"
+      }
+     },
+     {
+      "type": "way",
+      "id": 151706583,
+      "center": {
+       "lat": 51.2752993,
+       "lon": 1.075048
+      },
+      "nodes": [
+       1645499563,
+       1645499564,
+       1645499584,
+       1645499641,
+       1645499639,
+       1645499621,
+       1645499591,
+       1645499588,
+       1645499563
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "28",
+       "addr:postcode": "CT1 2PT",
+       "addr:street": "Castle Street",
+       "building": "yes",
+       "check_date": "2024-05-03",
+       "fhrs:id": "1103369",
+       "name": "Castle House Hotel",
+       "source": "Bing",
+       "source:addr": "FHRS Open Data",
+       "source:addr:postcode": "http://www.castlehousehotel.co.uk/location.htm",
+       "tourism": "hotel",
+       "website": "https://www.castlehousehotel.co.uk/",
+       "wikidata": "Q26370711"
+      }
+     },
+     {
+      "type": "way",
+      "id": 152298727,
+      "center": {
+       "lat": 51.2820249,
+       "lon": 1.0751442
+      },
+      "nodes": [
+       14506200229,
+       1651267166,
+       1651267261,
+       1651267160,
+       1651267291,
+       1651267289,
+       1651267249,
+       1651267223,
+       14506200229
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "8-12",
+       "addr:postcode": "CT2 8AF",
+       "addr:street": "St. Dunstan's Street",
+       "bar": "yes",
+       "building": "yes",
+       "check_date": "2026-11-15",
+       "contact:phone": "+44 1227 462138",
+       "fhrs:id": "1102882",
+       "internet_access": "wlan",
+       "name": "Falstaff Hotel",
+       "source": "Bing",
+       "tourism": "hotel",
+       "website": "https://www.thefalstaffincanterbury.com/",
+       "wheelchair": "yes",
+       "wikidata": "Q26551374"
+      }
+     },
+     {
+      "type": "way",
+      "id": 153191088,
+      "center": {
+       "lat": 51.2809532,
+       "lon": 1.070306
+      },
+      "nodes": [
+       1659054542,
+       1659054505,
+       1659054566,
+       1659054468,
+       1659054780,
+       1659054495,
+       1659054542
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housename": "Oriel Lodge",
+       "addr:housenumber": "3",
+       "addr:postcode": "CT2 8AY",
+       "addr:street": "Queens Avenue",
+       "building": "house",
+       "contact:phone": "+44 1227 462845",
+       "contact:website": "http://www.oriel-lodge.co.uk/",
+       "name": "Oriel Lodge",
+       "ref:GB:uprn": "100060820141",
+       "source": "Bing",
+       "source:addr:postcode": "http://www.oriel-lodge.co.uk/",
+       "source:contact:phone": "http://www.oriel-lodge.co.uk/",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 153271640,
+      "center": {
+       "lat": 51.282984,
+       "lon": 1.0689796
+      },
+      "nodes": [
+       1659760398,
+       1659760286,
+       1659760322,
+       1659760317,
+       1659760019,
+       1659760102,
+       1659760050,
+       1659760376,
+       1659760211,
+       1659760390,
+       1659760398
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "36",
+       "addr:postcode": "CT2 8AX",
+       "addr:street": "St. Dunstan's Terrace",
+       "building": "house",
+       "name": "Magnolia House",
+       "phone": "+44 1227 765121",
+       "ref:GB:uprn": "100060822817",
+       "source": "Bing",
+       "tourism": "guest_house",
+       "website": "http://www.magnoliahousecanterbury.co.uk/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 161644532,
+      "center": {
+       "lat": 51.282347,
+       "lon": 1.0663741
+      },
+      "nodes": [
+       2071222387,
+       1736157821,
+       1736157818,
+       1736157815,
+       1736157811,
+       1736157806,
+       1736157829,
+       2071222389,
+       2071222390,
+       2071222391,
+       2071222394,
+       2071222395,
+       2071222393,
+       2071222396,
+       2071222392,
+       2071222397,
+       2071222398,
+       2071222387
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "63",
+       "addr:postcode": "CT2 8JZ",
+       "addr:street": "London Road",
+       "building": "house",
+       "check_date": "2025-10-15",
+       "contact:phone": "+44 1227 768767",
+       "contact:website": "http://www.canterburylodge.uk",
+       "fhrs:id": "1102589",
+       "name": "Canterbury Lodge",
+       "not:addr:postcode": "CT2 8JY",
+       "note": "FHRS postcode disagrees with website as of Oct 2017",
+       "old_name": "Ann's House Bed and Breakfast",
+       "source": "Bing",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 196182089,
+      "center": {
+       "lat": 51.2838467,
+       "lon": 1.0698955
+      },
+      "nodes": [
+       2065357038,
+       2065509501,
+       2065357048,
+       2065357105,
+       2065357103,
+       2065357133,
+       2065357125,
+       2065357104,
+       2065357038
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "9",
+       "addr:postcode": "CT2 8LR",
+       "addr:street": "London Road",
+       "building": "house",
+       "name": "Ashley Guest House",
+       "ref:GB:uprn": "100060816471",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 196198483,
+      "center": {
+       "lat": 51.2835002,
+       "lon": 1.0688753
+      },
+      "nodes": [
+       2065509294,
+       2065509297,
+       2065509298,
+       2065509325,
+       2065509388,
+       2065509378,
+       2065509327,
+       2065509319,
+       2065509318,
+       2065509290,
+       2065509288,
+       2065509294
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housename": "The Studio",
+       "addr:housenumber": "24",
+       "addr:postcode": "CT2 8LN",
+       "addr:street": "London Road",
+       "building": "house",
+       "name": "The Arthouse",
+       "phone": "+44 1227 453032",
+       "ref:GB:uprn": "100060816484",
+       "source:addr:housename": "land_regsitry_price_paid_data",
+       "tourism": "guest_house",
+       "website": "https://www.arthousebandb.com/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 196877647,
+      "center": {
+       "lat": 51.2831896,
+       "lon": 1.0676927
+      },
+      "nodes": [
+       2071705874,
+       2071705939,
+       2071705878,
+       2071705814,
+       2071705826,
+       2071705791,
+       2071705849,
+       2071705874
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "39-40",
+       "addr:postcode": "CT2 8LF",
+       "addr:street": "London Road",
+       "building": "house",
+       "fhrs:id": "1102585",
+       "name": "Acacia Lodge & Tanglewood Bed and Breakfast",
+       "phone": "+44 1227 769955",
+       "source": "Bing",
+       "tourism": "guest_house",
+       "website": "http://www.acacialodge.co.uk/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 196887866,
+      "center": {
+       "lat": 51.2828491,
+       "lon": 1.0663667
+      },
+      "nodes": [
+       2071784612,
+       2071784599,
+       2071784636,
+       2071784638,
+       2071784645,
+       2071784669,
+       2071784649,
+       2071784612
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housename": "Yorke Lodge",
+       "addr:housenumber": "50",
+       "addr:postcode": "CT2 8LF",
+       "addr:street": "London Road",
+       "building": "house",
+       "contact:phone": "+44 1227 451243",
+       "contact:website": "http://www.yorkelodge.com/",
+       "fhrs:id": "1102586",
+       "name": "Yorke Lodge",
+       "ref:GB:uprn": "100060816508",
+       "source": "Bing",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 197634865,
+      "center": {
+       "lat": 51.2822231,
+       "lon": 1.071278
+      },
+      "nodes": [
+       2078411394,
+       2078411401,
+       2078411402,
+       2078411404,
+       2078411405,
+       1733919692,
+       1733919688,
+       2078411400,
+       2078411398,
+       2078411396,
+       2078411393,
+       2078411389,
+       2078411386,
+       2078411395,
+       2078411392,
+       2078411394
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "11-12",
+       "addr:postcode": "CT2 8AP",
+       "addr:street": "Orchard Street",
+       "building": "house",
+       "email": "theblackhorseinncanterbury@gmail.com",
+       "fhrs:id": "1103206",
+       "name": "The Black Horse B&B",
+       "phone": "+44 1227 455411",
+       "ref:GB:uprn": "100060819090",
+       "rooms": "14",
+       "source:addr:postcode": "http://data.companieshouse.gov.uk/doc/company/08728292",
+       "tourism": "guest_house",
+       "website": "https://theblackhorseinncanterbury.co.uk/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 221959176,
+      "center": {
+       "lat": 51.2777241,
+       "lon": 1.079323
+      },
+      "nodes": [
+       1634980057,
+       1634980187,
+       2309377715,
+       1634980382,
+       1634980369,
+       2309377707,
+       1634980090,
+       1634979975,
+       1634980057
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "7",
+       "addr:postcode": "CT1 2TP",
+       "addr:street": "St. Margaret's Street",
+       "air_conditioning": "yes",
+       "alt_name": "Hampton Inn",
+       "brand": "Hampton",
+       "brand:wikidata": "Q5646230",
+       "building": "yes",
+       "contact:facebook": "https://www.facebook.com/hamptonbyhiltoncanterbury/",
+       "email": "reservationsmgr@hbhcanterbury.com",
+       "fhrs:id": "1361031",
+       "internet_access": "yes",
+       "internet_access:fee": "no",
+       "name": "Hampton by Hilton Canterbury",
+       "official_name": "Hampton by Hilton",
+       "phone": "+44 1227 936505",
+       "rooms": "129",
+       "smoking": "no",
+       "stars": "3",
+       "tourism": "hotel",
+       "website": "https://www.hilton.com/en/hotels/rcshxhx-hampton-canterbury/",
+       "wheelchair": "yes"
+      }
+     },
+     {
+      "type": "way",
+      "id": 222945053,
+      "center": {
+       "lat": 51.2792427,
+       "lon": 1.081277
+      },
+      "nodes": [
+       2318883267,
+       2320543546,
+       75874907,
+       1641118501,
+       2318883423,
+       2318883431,
+       2318883413,
+       2318883267
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "36",
+       "addr:postcode": "CT1 2HA",
+       "addr:street": "Burgate",
+       "building": "yes",
+       "building:levels": "4",
+       "check_date": "2025-02-08",
+       "fhrs:id": "1103108",
+       "level": "1-2",
+       "name": "Cathedral Gate Hotel",
+       "phone": "+44 1227 464381",
+       "source": "Bing",
+       "source:addr": "http://www.cathgate.co.uk/",
+       "source:phone": "http://www.cathgate.co.uk/",
+       "tourism": "hotel",
+       "website": "http://www.cathgate.co.uk/",
+       "wheelchair": "no",
+       "wikidata": "Q26621248"
+      }
+     },
+     {
+      "type": "way",
+      "id": 223119104,
+      "center": {
+       "lat": 51.2794337,
+       "lon": 1.0807391
+      },
+      "nodes": [
+       1634268545,
+       1634268574,
+       1641101029,
+       2336880567,
+       2320543554,
+       2336880568,
+       1641101640,
+       1641101035,
+       2336880570,
+       1634268545
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:housenumber": "7",
+       "addr:postcode": "CT1 2HX",
+       "addr:street": "Sun Street",
+       "building": "yes",
+       "fhrs:id": "1438786",
+       "name": "Sun Hotel and Tea Rooms",
+       "source": "Bing;photograph",
+       "source:addr": "FHRS Open Data",
+       "tourism": "hotel"
+      }
+     },
+     {
+      "type": "way",
+      "id": 241808328,
+      "center": {
+       "lat": 51.2823686,
+       "lon": 1.0735812
+      },
+      "nodes": [
+       1651638798,
+       2493951549,
+       2493951546,
+       1651638746,
+       14432688340,
+       14432688339,
+       14432688338,
+       1651638796,
+       1651638809,
+       14432688337,
+       1651638798
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "71",
+       "addr:postcode": "CT2 8BN",
+       "addr:street": "St. Dunstan's Street",
+       "building": "yes",
+       "fhrs:id": "1102788",
+       "layer": "1",
+       "listed_status": "Grade II*",
+       "name": "House of Agnes",
+       "phone": "+44 1227 472185",
+       "source": "Bing",
+       "tourism": "guest_house",
+       "website": "https://www.houseofagnes.co.uk/",
+       "wikidata": "Q17557200"
+      }
+     },
+     {
+      "type": "way",
+      "id": 453059497,
+      "center": {
+       "lat": 51.280517,
+       "lon": 1.078051
+      },
+      "nodes": [
+       4498633341,
+       4498633344,
+       4498633343,
+       4498633342,
+       1642357411,
+       1642357519,
+       1642357617,
+       1642357625,
+       4498633345,
+       1642357398,
+       1642357395,
+       4498633330,
+       4498633340,
+       4498633341
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "18",
+       "addr:postcode": "CT1 2AS",
+       "addr:street": "The Friars",
+       "building": "hotel",
+       "building:levels": "3",
+       "contact:phone": "+44 1227 464531",
+       "contact:website": "http://www.pilgrimshotel.com/",
+       "fhrs:id": "1220011",
+       "name": "The Pilgrims Hotel",
+       "roof:levels": "0",
+       "roof:shape": "hipped",
+       "source": "Bing",
+       "tourism": "hotel",
+       "wikidata": "Q26621308"
+      }
+     },
+     {
+      "type": "way",
+      "id": 540046483,
+      "center": {
+       "lat": 51.2785007,
+       "lon": 1.0783946
+      },
+      "nodes": [
+       1636462208,
+       5225132873,
+       5225132872,
+       1634204445,
+       5225132874,
+       1636462208
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housename": "Peregrine House",
+       "addr:housenumber": "18",
+       "addr:postcode": "CT1 2NU",
+       "addr:street": "Hawk's Lane",
+       "building": "house",
+       "building:levels": "3",
+       "email": "info@hawkslanelodge.co.uk",
+       "fhrs:id": "1102863",
+       "name": "Hawks Lane Lodge",
+       "phone": "+44 1227 464531",
+       "tourism": "guest_house",
+       "website": "https://www.hawkslanelodge.co.uk/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 572708990,
+      "center": {
+       "lat": 51.2874646,
+       "lon": 1.0828585
+      },
+      "nodes": [
+       5501923417,
+       5501923416,
+       5501923415,
+       5501923414,
+       5501923413,
+       5501923412,
+       5501923417
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "3",
+       "addr:parentstreet": "Broad Oak Road",
+       "addr:postcode": "CT2 7PL",
+       "addr:street": "Stour View",
+       "building": "house",
+       "contact:phone": "+44 1227 457363",
+       "contact:website": "https://www.harriethouse.co.uk/",
+       "fhrs:id": "1103538",
+       "name": "Harriet House B&B",
+       "tourism": "guest_house",
+       "wikidata": "Q111369157"
+      }
+     },
+     {
+      "type": "way",
+      "id": 731887583,
+      "center": {
+       "lat": 51.2835427,
+       "lon": 1.0732123
+      },
+      "nodes": [
+       6853575675,
+       6853575674,
+       1659908300,
+       1659908456,
+       1659908392,
+       1659908395,
+       6853575675
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "4",
+       "addr:postcode": "CT2 7EH",
+       "addr:street": "Roper Road",
+       "building": "house",
+       "email": "abbeycanterbury@gmail.com",
+       "internet_access": "wlan",
+       "internet_access:fee": "no",
+       "name": "Abbey Canterbury",
+       "phone": "+44 1227 766277",
+       "source": "Bing",
+       "source:addr": "Website",
+       "tourism": "guest_house",
+       "website": "https://www.abbeycanterbury.co.uk/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 731887585,
+      "center": {
+       "lat": 51.2833878,
+       "lon": 1.0729558
+      },
+      "nodes": [
+       1659908428,
+       6853575677,
+       1659908399,
+       1659908397,
+       1659908389,
+       1659908381,
+       1659908302,
+       1659908303,
+       1659908438,
+       1659908428
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "1",
+       "addr:postcode": "CT2 7EH",
+       "addr:street": "Roper Road",
+       "building": "house",
+       "building:levels": "3",
+       "name": "Alexandra House",
+       "source": "Bing",
+       "source:addr:postcode": "OS_OpenData_CodePoint",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "way",
+      "id": 759789294,
+      "center": {
+       "lat": 51.2794656,
+       "lon": 1.0787289
+      },
+      "nodes": [
+       7097657672,
+       7097657671,
+       1636447718,
+       1636447778,
+       7097657672
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housenumber": "30-33",
+       "addr:postcode": "CT1 2RX",
+       "addr:street": "High Street",
+       "building": "yes",
+       "check_date": "2026-11-15",
+       "contact:phone": "+44 1227 766266",
+       "fhrs:id": "1102824",
+       "name": "Abode",
+       "source:addr:postcode": "http://www.abodehotels.co.uk/abode-contacts",
+       "source:contact:phone": "http://www.abodehotels.co.uk/abode-contacts",
+       "tourism": "hotel",
+       "website": "https://www.abodehotels.co.uk/canterbury/"
+      }
+     },
+     {
+      "type": "way",
+      "id": 1307673920,
+      "center": {
+       "lat": 51.2792541,
+       "lon": 1.0780315
+      },
+      "nodes": [
+       12109869218,
+       12109869223,
+       12109869222,
+       12109869221,
+       12109869220,
+       12109869217,
+       12109869218
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:housenumber": "6",
+       "addr:postcode": "CT1 2NR",
+       "addr:street": "Stour Street",
+       "air_conditioning": "no",
+       "building": "yes",
+       "fhrs:id": "1103038",
+       "name": "Greyfrairs Lodge",
+       "rooms": "10",
+       "smoking": "no",
+       "source": "survey",
+       "tourism": "guest_house"
+      }
+     },
+     {
+      "type": "relation",
+      "id": 3413986,
+      "center": {
+       "lat": 51.279052,
+       "lon": 1.0828396
+      },
+      "members": [
+       {
+        "type": "way",
+        "ref": 150328239,
+        "role": "outer"
+       },
+       {
+        "type": "way",
+        "ref": 150322888,
+        "role": "outer"
+       }
+      ],
+      "tags": {
+       "addr:city": "Canterbury",
+       "addr:country": "GB",
+       "addr:county": "Kent",
+       "addr:housename": "Canterbury Cathedral Lodge",
+       "addr:postcode": "CT1 2EH",
+       "addr:street": "The Precincts",
+       "building": "yes",
+       "fhrs:id": "1102168",
+       "name": "Canterbury Cathedral Lodge",
+       "source": "Bing",
+       "tourism": "hotel",
+       "type": "multipolygon",
+       "wikidata": "Q111369159"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

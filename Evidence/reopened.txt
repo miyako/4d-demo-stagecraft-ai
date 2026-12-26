@@ -1,0 +1,7 @@
+PASS after reopening: settlement v2 is there [ST-0016]
+PASS after reopening: Canterbury is confirmed
+PASS after reopening: the seed did not run again [35 bookings]
+PASS after reopening: theme and kept search are remembered [Ghostlight]
+PASS after reopening: documents match their checksums [22 documents]
+PASS on screen: 18-reopened [Documents]
+TOTAL 6 failed 0

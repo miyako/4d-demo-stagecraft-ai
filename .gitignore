@@ -1,0 +1,13 @@
+# 4D data, logs and derived files
+[dD]ata/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+.DS_Store
+/build/
+/out/
+node_modules/
+dist/
+.astro/
+.env

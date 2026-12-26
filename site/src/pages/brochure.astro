@@ -1,0 +1,76 @@
+---
+// Four A4 pages. Printed to public/Stagecraft-brochure.pdf by Scripts/brochure.sh.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import cover from '../art/cover.jpg';
+import dock from '../art/dock.jpg';
+import route from '../art/doc-route.png';
+import settlement from '../art/doc-settlement.png';
+import packing from '../art/doc-packing.png';
+import comparison from '../art/doc-comparison.png';
+const sheets = [[route, 'Tour book: the route'], [settlement, 'Venue settlement'], [packing, 'Packing list'], [comparison, 'Venue comparison']];
+const shots = import.meta.glob('../../../docs/screenshots/*.png', { eager: true });
+const shot = (n) => shots[`../../../docs/screenshots/${n}.png`].default;
+---
+<Base title="Stagecraft brochure" description="Stagecraft in four pages">
+  <style is:global>
+    @page { size:A4; margin:0; }
+    html,body { background:#fff !important; }
+    body { font-size:11pt; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page { width:210mm; height:296.8mm; overflow:hidden; position:relative; padding:17mm 16mm; page-break-after:always; margin:0 auto; background:#fffcf7; }
+    .page:last-child { page-break-after:auto; }
+    .page h2 { font-size:25pt; margin-bottom:3mm; } .page h3 { font-size:13pt; margin:0 0 1mm; } .page p { margin:0 0 3mm; }
+    .page .shot { box-shadow:none; border-radius:2mm; } .page figure { margin:4mm 0 5mm; } .page figcaption { font-size:9pt; padding-top:1.5mm; }
+    .cover { padding:0; background:#120b0d; color:#fff6ec; }
+    .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .cover .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(14,8,10,.88) 0,rgba(14,8,10,.55) 36%,transparent 56%); }
+    .cover .t { position:absolute; left:18mm; right:18mm; top:20mm; }
+    .cover h1 { font-size:52pt; margin:0 0 5mm; } .cover p { font-size:15pt; line-height:1.4; max-width:140mm; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:4mm 9mm; }
+    .foot { position:absolute; left:16mm; right:16mm; bottom:8mm; font-size:8.5pt; color:#6d5a56; }
+  </style>
+  <div class="page cover">
+    <Image src={cover} alt="Illustration of an empty stage under a ghost light" width={1664} loading="eager" />
+    <div class="shade"></div>
+    <div class="t"><h1>Stagecraft</h1><p>The touring theatre desk: route, venues, cast, kit and settlements in one native 4D application.</p></div>
+  </div>
+  <div class="page">
+    <h2>Can we open in Hexham?</h2>
+    <p>The season runs along the top of every page. Click a week, and five cue lights tell you whether it is ready: contract, company, kit, trucks, beds. Each light opens the page that can change it.</p>
+    <figure><div class="shot"><Image src={shot('02-next-week-not-ready')} alt="Call board" width={1320} loading="eager" /></div><figcaption>Call board: the week, the day by the hour, and what needs a decision</figcaption></figure>
+    <div class="cols">
+      <div><h3>Refusals with reasons</h3><p>A set that is wider than the stage, a drive that cannot be made in time, a venue taken by the other tour: the booking is refused and says why.</p></div>
+      <div><h3>All or nothing</h3><p>Confirming a week writes performances, calls, packing list and truck movements together. If one part fails, nothing was written.</p></div>
+    </div>
+    <div class="cols" style="margin-top:3mm">
+      <figure><div class="shot"><Image src={shot('12-blackout-board')} alt="Dark theme" width={900} loading="eager" /></div><figcaption>Blackout, for the prompt desk</figcaption></figure>
+      <figure><div class="shot"><Image src={shot('10-find')} alt="Find" width={900} loading="eager" /></div><figcaption>Find: any record, by any combination of facts</figcaption></figure>
+    </div>
+    <div class="foot">Demonstration data. The company, its people and venues are invented.</div>
+  </div>
+  <div class="page">
+    <h2>Every department's page</h2>
+    <div class="cols">
+      <figure><div class="shot"><Image src={shot('03-venue-comparison')} alt="Venues" width={900} loading="eager" /></div><figcaption>Venues: three stages at one scale, the set as a dashed box</figcaption></figure>
+      <figure><div class="shot"><Image src={shot('06-company-cover')} alt="Company" width={900} loading="eager" /></div><figcaption>Company: an absence, and who takes over</figcaption></figure>
+      <figure><div class="shot"><Image src={shot('07-load')} alt="Load" width={900} loading="eager" /></div><figcaption>Load: the list, the hire, the truck by department</figcaption></figure>
+      <figure><div class="shot"><Image src={shot('05-route')} alt="Route" width={900} loading="eager" /></div><figcaption>Route: calendar, map and trucks</figcaption></figure>
+    </div>
+    <Image src={dock} alt="Illustration of a lorry at a theatre dock before dawn" width={1400} loading="eager" style="width:100%;height:82mm;object-fit:cover;border-radius:2mm;margin-top:1mm" />
+    <div class="foot">Screenshots from the running application. Illustration generated.</div>
+  </div>
+  <div class="page">
+    <h2>Settled, and still true next year</h2>
+    <figure style="width:84%"><div class="shot"><Image src={shot('08-money-corrected')} alt="Money" width={1320} loading="eager" /></div><figcaption>Perth, version 2: £12,500 or 70% of the net, whichever is greater. Due: £20,585.84</figcaption></figure>
+    <div class="cols">
+      <div><h3>Five documents</h3><p>Tour book, venue settlement, packing list, daily call sheet, venue comparison. Numbered, versioned and stored as snapshots, so a reprint shows what was sent.</p>
+      <h3>Public information</h3><p>Holidays from Nager.Date, weather from Open-Meteo, places from OpenStreetMap. Free, without keys, and kept for work without a network.</p></div>
+      <div><h3>What it is</h3><p>A native 4D 21.3 project: ORDA classes, native forms and printing. No plug-ins and no server. Tested on macOS for one user. It is a demonstration, not an accounting or drivers' hours system.</p>
+      <h3>See it</h3><p>miyako.github.io/4d-demo-stagecraft-ai<br />github.com/miyako/4d-demo-stagecraft-ai</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:1mm">
+      {sheets.map(([i, t]) => <figure style="margin:0"><div class="shot"><Image src={i} alt={t} width={500} loading="eager" /></div><figcaption>{t}</figcaption></figure>)}
+    </div>
+    <div class="foot">Weather CC BY 4.0 Open-Meteo.com. Places © OpenStreetMap contributors. Illustrations: Seedream 4.5 through OpenRouter.</div>
+  </div>
+</Base>

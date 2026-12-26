@@ -1,0 +1,35 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailPrinter",
+	"width": 541,
+	"height": 700,
+	"markerHeader": 0,
+	"markerBody": 700,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"s": {
+					"type": "rectangle",
+					"left": 18,
+					"top": 0,
+					"width": 1,
+					"height": 700,
+					"fill": "transparent",
+					"stroke": "transparent",
+					"borderRadius": 0
+				}
+			}
+		}
+	]
+}

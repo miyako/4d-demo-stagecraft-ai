@@ -1,0 +1,47 @@
+{
+ "fetchedAt": "2026-12-26T15:26:55Z",
+ "body": [
+  {
+   "place_id": 275612549,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 39429804,
+   "lat": "54.9755567",
+   "lon": "-2.0960320",
+   "category": "highway",
+   "type": "unclassified",
+   "place_rank": 26,
+   "importance": 0.053388228427557756,
+   "addresstype": "unclassified",
+   "name": "Tyne Green Road",
+   "display_name": "Tyne Green Road, Hexham, Northumberland, North East, England, NE46 1XT, United Kingdom",
+   "boundingbox": [
+    "54.9753786",
+    "54.9757353",
+    "-2.0963266",
+    "-2.0957372"
+   ]
+  },
+  {
+   "place_id": 275339495,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 151889046,
+   "lat": "54.9773643",
+   "lon": "-2.1003835",
+   "category": "highway",
+   "type": "unclassified",
+   "place_rank": 26,
+   "importance": 0.053377815671015454,
+   "addresstype": "unclassified",
+   "name": "Tyne Green Road",
+   "display_name": "Tyne Green Road, Hexham, Northumberland, North East, England, NE46 4PB, United Kingdom",
+   "boundingbox": [
+    "54.9757353",
+    "54.9778118",
+    "-2.1048228",
+    "-2.0963266"
+   ]
+  }
+ ]
+}

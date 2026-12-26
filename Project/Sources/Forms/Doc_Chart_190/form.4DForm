@@ -1,0 +1,38 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailPrinter",
+	"width": 541,
+	"height": 190,
+	"markerHeader": 0,
+	"markerBody": 190,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"pic": {
+					"type": "input",
+					"left": 18,
+					"top": 4,
+					"width": 523,
+					"height": 182,
+					"dataSource": "Form.pic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent"
+				}
+			}
+		}
+	]
+}

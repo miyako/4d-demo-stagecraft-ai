@@ -1,0 +1,71 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailPrinter",
+	"width": 541,
+	"height": 18,
+	"markerHeader": 0,
+	"markerBody": 18,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"line": {
+					"type": "rectangle",
+					"left": 18,
+					"top": 17,
+					"width": 523,
+					"height": 1,
+					"fill": "#F0E9DE",
+					"stroke": "transparent",
+					"borderRadius": 0
+				},
+				"c0": {
+					"type": "input",
+					"left": 21,
+					"top": 3,
+					"width": 387,
+					"height": 13,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"stroke": "#2B1A1D",
+					"textAlign": "left",
+					"dataSource": "Form.c0",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true
+				},
+				"c1": {
+					"type": "input",
+					"left": 408,
+					"top": 3,
+					"width": 130,
+					"height": 13,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"stroke": "#2B1A1D",
+					"textAlign": "right",
+					"dataSource": "Form.c1",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

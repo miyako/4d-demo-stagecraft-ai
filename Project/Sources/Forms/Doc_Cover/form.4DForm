@@ -1,0 +1,103 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailPrinter",
+	"width": 541,
+	"height": 640,
+	"markerHeader": 0,
+	"markerBody": 640,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"pic": {
+					"type": "input",
+					"left": 18,
+					"top": 14,
+					"width": 523,
+					"height": 330,
+					"dataSource": "Form.pic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"t": {
+					"type": "input",
+					"left": 18,
+					"top": 372,
+					"width": 523,
+					"height": 46,
+					"fontFamily": "Georgia",
+					"fontSize": 34,
+					"stroke": "#2B1A1D",
+					"textAlign": "center",
+					"dataSource": "Form.title",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true,
+					"fontWeight": "bold"
+				},
+				"s": {
+					"type": "input",
+					"left": 18,
+					"top": 424,
+					"width": 523,
+					"height": 20,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"stroke": "#786560",
+					"textAlign": "center",
+					"dataSource": "Form.strapline",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true
+				},
+				"r": {
+					"type": "rectangle",
+					"left": 249,
+					"top": 456,
+					"width": 61,
+					"height": 2,
+					"fill": "#8C1D38",
+					"stroke": "transparent",
+					"borderRadius": 0
+				},
+				"d": {
+					"type": "input",
+					"left": 18,
+					"top": 470,
+					"width": 523,
+					"height": 20,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"stroke": "#8C1D38",
+					"textAlign": "center",
+					"dataSource": "Form.dates",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

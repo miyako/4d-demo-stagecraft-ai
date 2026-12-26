@@ -1,0 +1,1021 @@
+{
+ "fetchedAt": "2026-12-26T15:26:13Z",
+ "source": "https://date.nager.at/api/v3/PublicHolidays",
+ "sets": [
+  {
+   "country": "GB",
+   "year": 2026,
+   "body": [
+    {
+     "date": "2026-01-01",
+     "localName": "New Year's Day",
+     "name": "New Year's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-NIR",
+      "GB-SCT",
+      "GB-WLS"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-01-02",
+     "localName": "2 January",
+     "name": "2 January",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-03-17",
+     "localName": "Saint Patrick's Day",
+     "name": "Saint Patrick's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "localName": "Good Friday",
+     "name": "Good Friday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "localName": "Easter Monday",
+     "name": "Easter Monday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-WLS",
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "localName": "Early May Bank Holiday",
+     "name": "Early May Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-25",
+     "localName": "Spring Bank Holiday",
+     "name": "Spring Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-06-15",
+     "localName": "World Cup Bank Holiday",
+     "name": "World Cup Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-07-13",
+     "localName": "Battle of the Boyne",
+     "name": "Battle of the Boyne",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "localName": "Summer Bank Holiday",
+     "name": "Summer Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-08-31",
+     "localName": "Summer Bank Holiday",
+     "name": "Summer Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-WLS",
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "localName": "Saint Andrew's Day",
+     "name": "Saint Andrew's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "localName": "Christmas Day",
+     "name": "Christmas Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "localName": "Boxing Day",
+     "name": "St. Stephen's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  },
+  {
+   "country": "IE",
+   "year": 2026,
+   "body": [
+    {
+     "date": "2026-01-01",
+     "localName": "Lá Caille",
+     "name": "New Year's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-02-02",
+     "localName": "Lá Fhéile Bríde",
+     "name": "Saint Brigid's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-03-17",
+     "localName": "Lá Fhéile Pádraig",
+     "name": "Saint Patrick's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "localName": "Aoine an Chéasta",
+     "name": "Good Friday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Bank",
+      "School"
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "localName": "Luan Cásca",
+     "name": "Easter Monday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "localName": "Lá Bealtaine",
+     "name": "May Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-06-01",
+     "localName": "Lá Saoire i mí an Mheithimh",
+     "name": "June Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "localName": "Lá Saoire i mí Lúnasa",
+     "name": "August Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-10-26",
+     "localName": "Lá Saoire i mí Dheireadh Fómhair",
+     "name": "October Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "localName": "Lá Nollag",
+     "name": "Christmas Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "localName": "Lá Fhéile Stiofáin",
+     "name": "St. Stephen's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  },
+  {
+   "country": "NL",
+   "year": 2026,
+   "body": [
+    {
+     "date": "2026-01-01",
+     "localName": "Nieuwjaarsdag",
+     "name": "New Year's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "localName": "Goede Vrijdag",
+     "name": "Good Friday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "School",
+      "Authorities",
+      "Observance"
+     ]
+    },
+    {
+     "date": "2026-04-05",
+     "localName": "Eerste Paasdag",
+     "name": "Easter Sunday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "localName": "Tweede Paasdag",
+     "name": "Easter Monday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-04-27",
+     "localName": "Koningsdag",
+     "name": "King's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-05",
+     "localName": "Bevrijdingsdag",
+     "name": "Liberation Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "School",
+      "Authorities"
+     ]
+    },
+    {
+     "date": "2026-05-14",
+     "localName": "Hemelvaartsdag",
+     "name": "Ascension Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-24",
+     "localName": "Eerste Pinksterdag",
+     "name": "Pentecost",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-05-25",
+     "localName": "Tweede Pinksterdag",
+     "name": "Whit Monday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "localName": "Eerste Kerstdag",
+     "name": "Christmas Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "localName": "Tweede Kerstdag",
+     "name": "St. Stephen's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  },
+  {
+   "country": "GB",
+   "year": 2027,
+   "body": [
+    {
+     "date": "2027-01-01",
+     "localName": "New Year's Day",
+     "name": "New Year's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-NIR",
+      "GB-SCT",
+      "GB-WLS"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "localName": "2 January",
+     "name": "2 January",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "localName": "Saint Patrick's Day",
+     "name": "Saint Patrick's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "localName": "Good Friday",
+     "name": "Good Friday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-29",
+     "localName": "Easter Monday",
+     "name": "Easter Monday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-WLS",
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-03",
+     "localName": "Early May Bank Holiday",
+     "name": "Early May Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-31",
+     "localName": "Spring Bank Holiday",
+     "name": "Spring Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-07-12",
+     "localName": "Battle of the Boyne",
+     "name": "Battle of the Boyne",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "localName": "Summer Bank Holiday",
+     "name": "Summer Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-30",
+     "localName": "Summer Bank Holiday",
+     "name": "Summer Bank Holiday",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-ENG",
+      "GB-WLS",
+      "GB-NIR"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-30",
+     "localName": "Saint Andrew's Day",
+     "name": "Saint Andrew's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": false,
+     "counties": [
+      "GB-SCT"
+     ],
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-27",
+     "localName": "Christmas Day",
+     "name": "Christmas Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-28",
+     "localName": "Boxing Day",
+     "name": "St. Stephen's Day",
+     "countryCode": "GB",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  },
+  {
+   "country": "IE",
+   "year": 2027,
+   "body": [
+    {
+     "date": "2027-01-01",
+     "localName": "Lá Caille",
+     "name": "New Year's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-02-01",
+     "localName": "Lá Fhéile Bríde",
+     "name": "Saint Brigid's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "localName": "Lá Fhéile Pádraig",
+     "name": "Saint Patrick's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "localName": "Aoine an Chéasta",
+     "name": "Good Friday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Bank",
+      "School"
+     ]
+    },
+    {
+     "date": "2027-03-29",
+     "localName": "Luan Cásca",
+     "name": "Easter Monday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-03",
+     "localName": "Lá Bealtaine",
+     "name": "May Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-06-07",
+     "localName": "Lá Saoire i mí an Mheithimh",
+     "name": "June Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "localName": "Lá Saoire i mí Lúnasa",
+     "name": "August Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-25",
+     "localName": "Lá Saoire i mí Dheireadh Fómhair",
+     "name": "October Holiday",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "localName": "Lá Nollag",
+     "name": "Christmas Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-26",
+     "localName": "Lá Fhéile Stiofáin",
+     "name": "St. Stephen's Day",
+     "countryCode": "IE",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  },
+  {
+   "country": "NL",
+   "year": 2027,
+   "body": [
+    {
+     "date": "2027-01-01",
+     "localName": "Nieuwjaarsdag",
+     "name": "New Year's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "localName": "Goede Vrijdag",
+     "name": "Good Friday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "School",
+      "Authorities",
+      "Observance"
+     ]
+    },
+    {
+     "date": "2027-03-28",
+     "localName": "Eerste Paasdag",
+     "name": "Easter Sunday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-29",
+     "localName": "Tweede Paasdag",
+     "name": "Easter Monday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-27",
+     "localName": "Koningsdag",
+     "name": "King's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-05",
+     "localName": "Bevrijdingsdag",
+     "name": "Liberation Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "School",
+      "Authorities"
+     ]
+    },
+    {
+     "date": "2027-05-06",
+     "localName": "Hemelvaartsdag",
+     "name": "Ascension Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-16",
+     "localName": "Eerste Pinksterdag",
+     "name": "Pentecost",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-17",
+     "localName": "Tweede Pinksterdag",
+     "name": "Whit Monday",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "localName": "Eerste Kerstdag",
+     "name": "Christmas Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-26",
+     "localName": "Tweede Kerstdag",
+     "name": "St. Stephen's Day",
+     "countryCode": "NL",
+     "fixed": false,
+     "global": true,
+     "counties": null,
+     "launchYear": null,
+     "types": [
+      "Public"
+     ]
+    }
+   ]
+  }
+ ]
+}
