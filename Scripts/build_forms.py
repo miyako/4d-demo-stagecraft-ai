@@ -21,7 +21,12 @@ def value(name, x, y, w, h, src, size=12, bold=False, multi=False, align="left",
     if bold: o["fontWeight"] = "bold"
     add(name, **o)
 def field(name, x, y, w, src, hint="text", placeholder=None, h=22, fmt=None, events=("onDataChange",)):
-    o = dict(type="input", left=x, top=y, width=w, height=h, dataSource=src, dataSourceTypeHint=hint, fontFamily=SANS, fontSize=12, multiline="no", events=list(events))
+    # 4D 21.3 always writes at the top of an input, so the box is a drawing of its own and the
+    # borderless input sits inside it, level with the label
+    rect("box_" + name[3:], x, y, w, h, 4)
+    o = dict(type="input", left=x + 5, top=y + 3, width=w - 10, height=h - 5, dataSource=src, dataSourceTypeHint=hint, fontFamily=SANS, fontSize=12, multiline="no",
+             borderStyle="none", events=list(events))
+    if h > 30: o.update(multiline="yes", wordwrap="normal")
     if placeholder: o["placeholder"] = placeholder
     if hint == "date": o["dateFormat"] = "systemShort blankIfNull"
     if fmt: o["numberFormat"] = fmt

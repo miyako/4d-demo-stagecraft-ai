@@ -18,6 +18,7 @@ Class constructor()
 	For ($i; 0; 5)
 		$s:=String($i)
 		OBJECT SET VISIBLE(*; "in_@"+$s; False)
+		OBJECT SET VISIBLE(*; "box_@"+$s; False)
 		OBJECT SET VISIBLE(*; "dd_c"+$s; False)
 		If ($i<$n)
 			$fld:=This.spec.fields[$i]
@@ -30,6 +31,7 @@ Class constructor()
 					$k:=Substring($fld.kind; 1; 1)  // t, d or n
 					Form[$k+$s]:=$fld.value
 					OBJECT SET VISIBLE(*; "in_"+$k+$s; True)
+					OBJECT SET VISIBLE(*; "box_"+$k+$s; True)
 			End case
 		End if
 	End for

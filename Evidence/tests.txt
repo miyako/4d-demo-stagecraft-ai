@@ -314,4 +314,4 @@ PASS reset: 33 bookings again [got 33, expected 33]
 PASS reset: the test pencils are gone [got 0, expected 0]
 PASS reset: no relief left [got 0, expected 0]
 TOTAL 308 checks, 0 failed
-Finished in 3.4 s, 2026-12-26T21:27:46.130Z, 4D F0012103
+Finished in 2.6 s, 2026-12-26T22:22:06.538Z, 4D F0012103

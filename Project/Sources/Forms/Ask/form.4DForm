@@ -104,48 +104,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t0": {
-					"type": "input",
+				"box_t0": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 112,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t0": {
+					"type": "input",
+					"left": 161,
+					"top": 115,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t0",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d0": {
-					"type": "input",
+				"box_d0": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 112,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d0": {
+					"type": "input",
+					"left": 161,
+					"top": 115,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d0",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n0": {
-					"type": "input",
+				"box_n0": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 112,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n0": {
+					"type": "input",
+					"left": 161,
+					"top": 115,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n0",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -183,48 +216,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t1": {
-					"type": "input",
+				"box_t1": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 146,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t1": {
+					"type": "input",
+					"left": 161,
+					"top": 149,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t1",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d1": {
-					"type": "input",
+				"box_d1": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 146,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d1": {
+					"type": "input",
+					"left": 161,
+					"top": 149,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d1",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n1": {
-					"type": "input",
+				"box_n1": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 146,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n1": {
+					"type": "input",
+					"left": 161,
+					"top": 149,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n1",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -262,48 +328,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t2": {
-					"type": "input",
+				"box_t2": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 180,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t2": {
+					"type": "input",
+					"left": 161,
+					"top": 183,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t2",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d2": {
-					"type": "input",
+				"box_d2": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 180,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d2": {
+					"type": "input",
+					"left": 161,
+					"top": 183,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d2",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n2": {
-					"type": "input",
+				"box_n2": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 180,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n2": {
+					"type": "input",
+					"left": 161,
+					"top": 183,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n2",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -341,48 +440,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t3": {
-					"type": "input",
+				"box_t3": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 214,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t3": {
+					"type": "input",
+					"left": 161,
+					"top": 217,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t3",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d3": {
-					"type": "input",
+				"box_d3": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 214,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d3": {
+					"type": "input",
+					"left": 161,
+					"top": 217,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d3",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n3": {
-					"type": "input",
+				"box_n3": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 214,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n3": {
+					"type": "input",
+					"left": 161,
+					"top": 217,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n3",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -420,48 +552,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t4": {
-					"type": "input",
+				"box_t4": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 248,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t4": {
+					"type": "input",
+					"left": 161,
+					"top": 251,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t4",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d4": {
-					"type": "input",
+				"box_d4": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 248,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d4": {
+					"type": "input",
+					"left": 161,
+					"top": 251,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d4",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n4": {
-					"type": "input",
+				"box_n4": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 248,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n4": {
+					"type": "input",
+					"left": 161,
+					"top": 251,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n4",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -499,48 +664,81 @@
 					"textAlign": "left",
 					"multiline": "no"
 				},
-				"in_t5": {
-					"type": "input",
+				"box_t5": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 282,
 					"width": 304,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_t5": {
+					"type": "input",
+					"left": 161,
+					"top": 285,
+					"width": 294,
+					"height": 17,
 					"dataSource": "Form.t5",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
 				},
-				"in_d5": {
-					"type": "input",
+				"box_d5": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 282,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_d5": {
+					"type": "input",
+					"left": 161,
+					"top": 285,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.d5",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
 					"dateFormat": "systemShort blankIfNull"
 				},
-				"in_n5": {
-					"type": "input",
+				"box_n5": {
+					"type": "rectangle",
 					"left": 156,
 					"top": 282,
 					"width": 120,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_n5": {
+					"type": "input",
+					"left": 161,
+					"top": 285,
+					"width": 110,
+					"height": 17,
 					"dataSource": "Form.n5",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],

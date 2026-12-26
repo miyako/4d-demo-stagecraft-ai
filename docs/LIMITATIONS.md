@@ -4,7 +4,6 @@
 
 - **Mouse and keyboard.** The acceptance run drives the real window and calls the functions behind the buttons. It checks that the clickable drawings resolve to the right records. It does not send real clicks or keystrokes, and shortcuts were not pressed.
 - **The *Look up* button inside the venue editor.** The same request was made live from the Venues page.
-- **The editing screens in Night boat and Rehearsal room.** They were looked at in the other four themes. The colour contrast is checked in all six.
 - **Windows, client/server, a built application.** Only 4D 21.3 on macOS, single user, project mode. A record changed by somebody else is detected when you save, tested by changing it from the same process. There is no record locking dialog.
 - **A printer.** PDF export only.
 - **VoiceOver** and other assistive technology.

@@ -9,9 +9,11 @@
 | Static: code | 4D language server on all 60 class and method files | 0 diagnostics |
 | Compilation | `Compile project` in 4D 21.3 | success, 0 messages: [compile.json](../Evidence/compile.json) |
 | Automated | `TestSuite` on a fresh data file, headless | 308 of 308: [tests.txt](../Evidence/tests.txt) |
-| In the running application | `Evidence` drives the real window through the walkthrough, dialogs, the editing screens, documents, live services and themes | 138 of 138: [acceptance.txt](../Evidence/acceptance.txt) |
+| In the running application | `Evidence` drives the real window through the walkthrough, dialogs, the editing screens, documents, live services and themes | 148 of 148: [acceptance.txt](../Evidence/acceptance.txt) |
 | After quitting and reopening | Same data file, new process | 10 of 10: [reopened.txt](../Evidence/reopened.txt) |
 | By eye | Screenshots and PDF pages looked at by the author (an AI) | [screenshots](screenshots/), [samples](samples/) |
+
+**Real input:** none yet. No check here used the mouse or the keyboard; the runs in the application call the functions behind the buttons.
 
 **Not checked:** real mouse clicks and keystrokes, Windows, a printer, several users, a built application. See [LIMITATIONS.md](LIMITATIONS.md).
 
@@ -69,6 +71,8 @@ The first two take seconds. The last opens the application window for about thre
 - An empty form gave a message about its code, not about the missing name.
 - A set deeper than the stage was drawn over the venue's name.
 - The month calendar knew only two shows.
+- Text sat too high in every input box: 4D 21.3 writes at the top of an input. The box is now drawn separately, and the text is level with its label.
+- The venue's notes were a single line and did not wrap.
 
 ## Acceptance by a reviewer
 
