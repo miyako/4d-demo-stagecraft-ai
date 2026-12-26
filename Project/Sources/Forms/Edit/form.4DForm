@@ -253,17 +253,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pTitle": {
-					"type": "input",
+				"box_pTitle": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 90,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pTitle": {
+					"type": "input",
+					"left": 143,
+					"top": 93,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.title",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -279,17 +290,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pLine": {
-					"type": "input",
+				"box_pLine": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 118,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pLine": {
+					"type": "input",
+					"left": 143,
+					"top": 121,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.strapline",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -305,17 +327,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pAuthor": {
-					"type": "input",
+				"box_pAuthor": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 146,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pAuthor": {
+					"type": "input",
+					"left": 143,
+					"top": 149,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.author",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -331,17 +364,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pCode": {
-					"type": "input",
+				"box_pCode": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 174,
 					"width": 90,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pCode": {
+					"type": "input",
+					"left": 143,
+					"top": 177,
+					"width": 80,
+					"height": 17,
 					"dataSource": "Form.d.code",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -383,17 +427,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pRun": {
-					"type": "input",
+				"box_pRun": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 230,
 					"width": 60,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pRun": {
+					"type": "input",
+					"left": 143,
+					"top": 233,
+					"width": 50,
+					"height": 17,
 					"dataSource": "Form.d.runMinutes",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -410,17 +465,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pInt": {
-					"type": "input",
+				"box_pInt": {
+					"type": "rectangle",
 					"left": 318,
 					"top": 230,
 					"width": 60,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pInt": {
+					"type": "input",
+					"left": 323,
+					"top": 233,
+					"width": 50,
+					"height": 17,
 					"dataSource": "Form.d.intervalMinutes",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -437,17 +503,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pFrom": {
-					"type": "input",
+				"box_pFrom": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 258,
 					"width": 96,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pFrom": {
+					"type": "input",
+					"left": 143,
+					"top": 261,
+					"width": 86,
+					"height": 17,
 					"dataSource": "Form.d.openedOn",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -464,17 +541,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pTo": {
-					"type": "input",
+				"box_pTo": {
+					"type": "rectangle",
 					"left": 282,
 					"top": 258,
 					"width": 96,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pTo": {
+					"type": "input",
+					"left": 287,
+					"top": 261,
+					"width": 86,
+					"height": 17,
 					"dataSource": "Form.d.closesOn",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -566,17 +654,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pW": {
-					"type": "input",
+				"box_pW": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 392,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pW": {
+					"type": "input",
+					"left": 143,
+					"top": 395,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.stageW",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -593,17 +692,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pD": {
-					"type": "input",
+				"box_pD": {
+					"type": "rectangle",
 					"left": 312,
 					"top": 392,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pD": {
+					"type": "input",
+					"left": 317,
+					"top": 395,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.stageD",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -620,17 +730,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pH": {
-					"type": "input",
+				"box_pH": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 420,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pH": {
+					"type": "input",
+					"left": 143,
+					"top": 423,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.flyH",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -647,17 +768,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pA": {
-					"type": "input",
+				"box_pA": {
+					"type": "rectangle",
 					"left": 312,
 					"top": 420,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pA": {
+					"type": "input",
+					"left": 317,
+					"top": 423,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.powerA",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -674,17 +806,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pIn": {
-					"type": "input",
+				"box_pIn": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 448,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pIn": {
+					"type": "input",
+					"left": 143,
+					"top": 451,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.getInHours",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -701,17 +844,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_pOut": {
-					"type": "input",
+				"box_pOut": {
+					"type": "rectangle",
 					"left": 312,
 					"top": 448,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_pOut": {
+					"type": "input",
+					"left": 317,
+					"top": 451,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.getOutHours",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -854,17 +1008,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_rName": {
-					"type": "input",
+				"box_rName": {
+					"type": "rectangle",
 					"left": 478,
 					"top": 340,
 					"width": 180,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_rName": {
+					"type": "input",
+					"left": 483,
+					"top": 343,
+					"width": 170,
+					"height": 17,
 					"dataSource": "Form.role.name",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1262,17 +1427,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vName": {
-					"type": "input",
+				"box_vName": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 90,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vName": {
+					"type": "input",
+					"left": 143,
+					"top": 93,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.name",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1288,17 +1464,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vCode": {
-					"type": "input",
+				"box_vCode": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 118,
 					"width": 90,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vCode": {
+					"type": "input",
+					"left": 143,
+					"top": 121,
+					"width": 80,
+					"height": 17,
 					"dataSource": "Form.d.code",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1315,17 +1502,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vAddress": {
-					"type": "input",
+				"box_vAddress": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 146,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vAddress": {
+					"type": "input",
+					"left": 143,
+					"top": 149,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.address",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1341,17 +1539,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vCity": {
-					"type": "input",
+				"box_vCity": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 174,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vCity": {
+					"type": "input",
+					"left": 143,
+					"top": 177,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.city",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1392,17 +1601,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vLat": {
-					"type": "input",
+				"box_vLat": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 230,
 					"width": 100,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vLat": {
+					"type": "input",
+					"left": 143,
+					"top": 233,
+					"width": 90,
+					"height": 17,
 					"dataSource": "Form.d.latitude",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1419,17 +1639,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vLon": {
-					"type": "input",
+				"box_vLon": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 258,
 					"width": 100,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vLon": {
+					"type": "input",
+					"left": 143,
+					"top": 261,
+					"width": 90,
+					"height": 17,
 					"dataSource": "Form.d.longitude",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1478,17 +1709,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vSeats": {
-					"type": "input",
+				"box_vSeats": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 326,
 					"width": 70,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vSeats": {
+					"type": "input",
+					"left": 143,
+					"top": 329,
+					"width": 60,
+					"height": 17,
 					"dataSource": "Form.d.capacity",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1505,17 +1747,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vContact": {
-					"type": "input",
+				"box_vContact": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 354,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vContact": {
+					"type": "input",
+					"left": 143,
+					"top": 357,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.contact",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1531,17 +1784,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vPhone": {
-					"type": "input",
+				"box_vPhone": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 382,
 					"width": 160,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vPhone": {
+					"type": "input",
+					"left": 143,
+					"top": 385,
+					"width": 150,
+					"height": 17,
 					"dataSource": "Form.d.phone",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1557,17 +1821,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vNotes": {
-					"type": "input",
+				"box_vNotes": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 410,
 					"width": 240,
 					"height": 160,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vNotes": {
+					"type": "input",
+					"left": 143,
+					"top": 413,
+					"width": 230,
+					"height": 155,
 					"dataSource": "Form.d.notes",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "yes",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1606,17 +1881,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vW": {
-					"type": "input",
+				"box_vW": {
+					"type": "rectangle",
 					"left": 522,
 					"top": 90,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vW": {
+					"type": "input",
+					"left": 527,
+					"top": 93,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.stageW",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1633,17 +1919,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vD": {
-					"type": "input",
+				"box_vD": {
+					"type": "rectangle",
 					"left": 676,
 					"top": 90,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vD": {
+					"type": "input",
+					"left": 681,
+					"top": 93,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.stageD",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1660,17 +1957,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vH": {
-					"type": "input",
+				"box_vH": {
+					"type": "rectangle",
 					"left": 522,
 					"top": 118,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vH": {
+					"type": "input",
+					"left": 527,
+					"top": 121,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.flyH",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1687,17 +1995,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vA": {
-					"type": "input",
+				"box_vA": {
+					"type": "rectangle",
 					"left": 676,
 					"top": 118,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vA": {
+					"type": "input",
+					"left": 681,
+					"top": 121,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.powerA",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1714,17 +2033,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vLoad": {
-					"type": "input",
+				"box_vLoad": {
+					"type": "rectangle",
 					"left": 522,
 					"top": 146,
 					"width": 218,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vLoad": {
+					"type": "input",
+					"left": 527,
+					"top": 149,
+					"width": 208,
+					"height": 17,
 					"dataSource": "Form.d.loading",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1741,17 +2071,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vIn": {
-					"type": "input",
+				"box_vIn": {
+					"type": "rectangle",
 					"left": 522,
 					"top": 174,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vIn": {
+					"type": "input",
+					"left": 527,
+					"top": 177,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.getInFrom",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1768,17 +2109,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_vCurfew": {
-					"type": "input",
+				"box_vCurfew": {
+					"type": "rectangle",
 					"left": 676,
 					"top": 174,
 					"width": 66,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_vCurfew": {
+					"type": "input",
+					"left": 681,
+					"top": 177,
+					"width": 56,
+					"height": 17,
 					"dataSource": "Form.d.curfew",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -1964,17 +2316,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wName": {
-					"type": "input",
+				"box_wName": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 90,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wName": {
+					"type": "input",
+					"left": 143,
+					"top": 93,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.name",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -1990,17 +2353,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wCode": {
-					"type": "input",
+				"box_wCode": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 118,
 					"width": 90,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wCode": {
+					"type": "input",
+					"left": 143,
+					"top": 121,
+					"width": 80,
+					"height": 17,
 					"dataSource": "Form.d.code",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2042,17 +2416,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wSkills": {
-					"type": "input",
+				"box_wSkills": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 174,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wSkills": {
+					"type": "input",
+					"left": 143,
+					"top": 177,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.skills",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2069,17 +2454,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wTown": {
-					"type": "input",
+				"box_wTown": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 202,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wTown": {
+					"type": "input",
+					"left": 143,
+					"top": 205,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.homeTown",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -2095,17 +2491,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wMail": {
-					"type": "input",
+				"box_wMail": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 230,
 					"width": 240,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wMail": {
+					"type": "input",
+					"left": 143,
+					"top": 233,
+					"width": 230,
+					"height": 17,
 					"dataSource": "Form.d.email",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -2121,17 +2528,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_wPhone": {
-					"type": "input",
+				"box_wPhone": {
+					"type": "rectangle",
 					"left": 138,
 					"top": 258,
 					"width": 160,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_wPhone": {
+					"type": "input",
+					"left": 143,
+					"top": 261,
+					"width": 150,
+					"height": 17,
 					"dataSource": "Form.d.phone",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -2364,17 +2782,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_kFrom": {
-					"type": "input",
+				"box_kFrom": {
+					"type": "rectangle",
 					"left": 796,
 					"top": 280,
 					"width": 96,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_kFrom": {
+					"type": "input",
+					"left": 801,
+					"top": 283,
+					"width": 86,
+					"height": 17,
 					"dataSource": "Form.deal.startsOn",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2391,17 +2820,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_kTo": {
-					"type": "input",
+				"box_kTo": {
+					"type": "rectangle",
 					"left": 936,
 					"top": 280,
 					"width": 96,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_kTo": {
+					"type": "input",
+					"left": 941,
+					"top": 283,
+					"width": 86,
+					"height": 17,
 					"dataSource": "Form.deal.endsOn",
 					"dataSourceTypeHint": "date",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2418,17 +2858,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_kWeek": {
-					"type": "input",
+				"box_kWeek": {
+					"type": "rectangle",
 					"left": 498,
 					"top": 312,
 					"width": 90,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_kWeek": {
+					"type": "input",
+					"left": 503,
+					"top": 315,
+					"width": 80,
+					"height": 17,
 					"dataSource": "Form.deal.weekPounds",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2445,17 +2896,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_kDay": {
-					"type": "input",
+				"box_kDay": {
+					"type": "rectangle",
 					"left": 732,
 					"top": 312,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_kDay": {
+					"type": "input",
+					"left": 737,
+					"top": 315,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.deal.dayPounds",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2598,17 +3060,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aName": {
-					"type": "input",
+				"box_aName": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 90,
 					"width": 230,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aName": {
+					"type": "input",
+					"left": 153,
+					"top": 93,
+					"width": 220,
+					"height": 17,
 					"dataSource": "Form.d.name",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					]
@@ -2624,17 +3097,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aCode": {
-					"type": "input",
+				"box_aCode": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 118,
 					"width": 90,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aCode": {
+					"type": "input",
+					"left": 153,
+					"top": 121,
+					"width": 80,
+					"height": 17,
 					"dataSource": "Form.d.code",
 					"dataSourceTypeHint": "text",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2676,17 +3160,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aOwned": {
-					"type": "input",
+				"box_aOwned": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 184,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aOwned": {
+					"type": "input",
+					"left": 153,
+					"top": 187,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.d.qtyOwned",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2703,17 +3198,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aRepair": {
-					"type": "input",
+				"box_aRepair": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 212,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aRepair": {
+					"type": "input",
+					"left": 153,
+					"top": 215,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.d.qtyRepair",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2730,17 +3236,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aKg": {
-					"type": "input",
+				"box_aKg": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 250,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aKg": {
+					"type": "input",
+					"left": 153,
+					"top": 253,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.d.weightKg",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2757,17 +3274,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aM3": {
-					"type": "input",
+				"box_aM3": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 278,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aM3": {
+					"type": "input",
+					"left": 153,
+					"top": 281,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.d.volumeM3",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],
@@ -2784,17 +3312,28 @@
 					"fontSize": 12,
 					"textAlign": "left"
 				},
-				"in_aHire": {
-					"type": "input",
+				"box_aHire": {
+					"type": "rectangle",
 					"left": 148,
 					"top": 316,
 					"width": 80,
 					"height": 22,
+					"borderRadius": 4,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				},
+				"in_aHire": {
+					"type": "input",
+					"left": 153,
+					"top": 319,
+					"width": 70,
+					"height": 17,
 					"dataSource": "Form.d.hirePounds",
 					"dataSourceTypeHint": "number",
 					"fontFamily": "Helvetica Neue",
 					"fontSize": 12,
 					"multiline": "no",
+					"borderStyle": "none",
 					"events": [
 						"onDataChange"
 					],

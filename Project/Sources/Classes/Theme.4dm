@@ -59,7 +59,7 @@ Function rgb($hex : Text) : Integer
 	return $v
 
 // Object names carry their role: bg_, bar_, strip_, card_ (panels), t_ (text), m_ (muted), a_ (accent),
-// s_ (text on the bar), in_ (inputs), lb_ (list boxes).
+// s_ (text on the bar), in_ (inputs), box_ (the box around an input), lb_ (list boxes).
 Function apply()
 	ARRAY TEXT($names; 0)
 	var $i : Integer
@@ -89,6 +89,8 @@ Function apply()
 				OBJECT SET RGB COLORS(*; $n; This.rgb(This.c.barText); $none)
 			: ($role="in_")
 				OBJECT SET RGB COLORS(*; $n; This.rgb(This.c.text); This.rgb(This.c.card))
+			: ($role="box_")
+				OBJECT SET RGB COLORS(*; $n; This.rgb(This.c.muted); This.rgb(This.c.card))
 			: ($role="lb_")
 				OBJECT SET RGB COLORS(*; $n; This.rgb(This.c.text); This.rgb(This.c.card); This.rgb(This.c.alt))
 		End case

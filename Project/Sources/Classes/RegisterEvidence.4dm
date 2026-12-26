@@ -132,6 +132,8 @@ Function look($name : Text)
 			This.m.edit("production"; ds.Production.query("code = :1"; "SALT").first().ID)
 		: ($name="@venue")
 			This.m.edit("venue"; ds.Venue.query("code = :1"; "HEXH").first().ID)
+		: ($name="@stock")
+			This.m.edit("stock"; ds.Asset.query("code = :1"; "SN-01").first().ID)
 		Else
 			This.m.edit("person"; ds.Person.query("code = :1"; "P11").first().ID)
 	End case

@@ -71,7 +71,7 @@ Scripts/test.sh
 Scripts/evidence.sh
 ```
 
-Last run: compiled without messages; 308 of 308 automated checks; 138 of 138 in the running application; 10 of 10 after quitting and reopening. The run in the application calls the functions behind the buttons; real mouse clicks were not tested. What was checked how, and steps for a reviewer: [docs/TESTING.md](docs/TESTING.md).
+Last run: compiled without messages; 308 of 308 automated checks; 148 of 148 in the running application; 10 of 10 after quitting and reopening. The run in the application calls the functions behind the buttons; real mouse clicks were not tested. What was checked how, and steps for a reviewer: [docs/TESTING.md](docs/TESTING.md).
 
 ## Documentation
 

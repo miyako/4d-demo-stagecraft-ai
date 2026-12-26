@@ -97,6 +97,8 @@ Function evidenceScript() : Collection
 		{do: "documents"}; {do: "live"; shot: "11-settings"}; \
 		{do: "look"; family: 0; mode: 2; accent: 0}; {do: "goto"; page: 1; shot: "12-blackout-board"}; {do: "perform"; at: 1; shot: "13-blackout-venues"}; {do: "goto"; page: 3; shot: "14-blackout-company"}; {do: "register"; part: "look"; name: "36-blackout-edit-production"}; \
 		{do: "stopTour"}; {do: "look"; family: 1; mode: 1; accent: 2}; {do: "goto"; page: 2; shot: "15-matinee-route"}; {do: "goto"; page: 6; shot: "16-matinee-money"}; {do: "register"; part: "look"; name: "37-matinee-edit-venue"}; \
+		{do: "look"; family: 1; mode: 2; accent: 0}; {do: "register"; part: "look"; name: "39-nightboat-edit-production"}; {do: "register"; part: "look"; name: "40-nightboat-edit-venue"}; {do: "register"; part: "look"; name: "41-nightboat-edit-person"}; {do: "register"; part: "look"; name: "42-nightboat-edit-stock"}; \
+		{do: "look"; family: 2; mode: 1; accent: 0}; {do: "register"; part: "look"; name: "43-rehearsal-edit-production"}; {do: "register"; part: "look"; name: "44-rehearsal-edit-venue"}; {do: "register"; part: "look"; name: "45-rehearsal-edit-person"}; {do: "register"; part: "look"; name: "46-rehearsal-edit-stock"}; \
 		{do: "look"; family: 2; mode: 2; accent: 1}; {do: "goto"; page: 4; shot: "17-ghostlight-load"}; {do: "register"; part: "look"; name: "38-ghostlight-edit-person"}]
 
 Function verifyScript() : Collection
