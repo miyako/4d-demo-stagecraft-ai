@@ -98,16 +98,16 @@ Built by Claude Code in one session, without a person in between.
 | Measure | Value |
 |---|---|
 | Model | Claude Opus 5.6 |
-| Total tokens | ≈ 15.2 million |
-| — uncached input | 130 |
-| — cache write | 809,249 |
-| — cache read | 14,087,454 |
-| — output | 281,135 |
-| Model responses | 65 |
-| Work time | 46 minutes, from 15:10 to 15:56 UTC on 26 December 2026 |
+| Total tokens | ≈ 16.5 million |
+| — uncached input | 6,218 |
+| — cache write | 814,304 |
+| — cache read | 15,397,204 |
+| — output | 299,888 |
+| Model responses | 70 |
+| Work time | 49 minutes, from 15:10 to 15:58 UTC on 26 December 2026 |
 | OpenRouter | 3 images at $0.04, together $0.12 |
 
-Read from the session transcript with `Scripts/run_metrics.py`: usage fields, counted once per response. The tokens cover the whole session, including a short connection check before the build. The time is wall clock from the start of the build, waiting for tools included. What came after this table was written (its commit, the closing report) is not counted.
+Read from the session transcript with `Scripts/run_metrics.py`: usage fields, counted once per response. The tokens cover the whole session, including a short connection check before the build and two context summaries. The time is wall clock from the start of the build, waiting for tools included. What came after this table was written (its commit, the closing report) is not counted.
 
 ## Credits
 
