@@ -786,6 +786,32 @@
 					"multiline": "no",
 					"fontWeight": "bold"
 				},
+				"btn_showNew": {
+					"type": "button",
+					"left": 466,
+					"top": 222,
+					"width": 110,
+					"height": 26,
+					"text": "New show…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"btn_showEdit": {
+					"type": "button",
+					"left": 582,
+					"top": 222,
+					"width": 110,
+					"height": 26,
+					"text": "Edit show…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
 				"btn_monPrev": {
 					"type": "button",
 					"left": 700,
@@ -1037,6 +1063,32 @@
 					"textAlign": "left",
 					"multiline": "no",
 					"fontWeight": "bold"
+				},
+				"btn_perNew": {
+					"type": "button",
+					"left": 612,
+					"top": 222,
+					"width": 106,
+					"height": 26,
+					"text": "New person…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"btn_perEdit": {
+					"type": "button",
+					"left": 724,
+					"top": 222,
+					"width": 112,
+					"height": 26,
+					"text": "Edit person…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
 				},
 				"btn_mxPrev": {
 					"type": "button",
@@ -1351,7 +1403,7 @@
 					"type": "input",
 					"left": 34,
 					"top": 224,
-					"width": 700,
+					"width": 500,
 					"height": 20,
 					"dataSource": "Form.plTitle",
 					"dataSourceTypeHint": "text",
@@ -1365,6 +1417,32 @@
 					"textAlign": "left",
 					"multiline": "no",
 					"fontWeight": "bold"
+				},
+				"btn_kitNew": {
+					"type": "button",
+					"left": 542,
+					"top": 222,
+					"width": 98,
+					"height": 26,
+					"text": "New item…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"btn_kitEdit": {
+					"type": "button",
+					"left": 646,
+					"top": 222,
+					"width": 100,
+					"height": 26,
+					"text": "Edit item…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
 				},
 				"lb_lines": {
 					"type": "listbox",
@@ -1783,7 +1861,7 @@
 					"left": 28,
 					"top": 256,
 					"width": 384,
-					"height": 416,
+					"height": 388,
 					"listboxType": "collection",
 					"dataSource": "Form.venues",
 					"currentItemSource": "Form.venues_item",
@@ -1864,9 +1942,9 @@
 				"m_vInfo": {
 					"type": "input",
 					"left": 34,
-					"top": 678,
+					"top": 650,
 					"width": 372,
-					"height": 64,
+					"height": 60,
 					"dataSource": "Form.vInfo",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
@@ -1879,6 +1957,32 @@
 					"textAlign": "left",
 					"multiline": "yes",
 					"wordwrap": "normal"
+				},
+				"btn_venNew": {
+					"type": "button",
+					"left": 34,
+					"top": 714,
+					"width": 180,
+					"height": 26,
+					"text": "New venue…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"btn_venEdit": {
+					"type": "button",
+					"left": 222,
+					"top": 714,
+					"width": 184,
+					"height": 26,
+					"text": "Edit this venue…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
 				},
 				"btn_locate": {
 					"type": "button",
@@ -1916,12 +2020,26 @@
 					"stroke": "#CCCCCC",
 					"fill": "#FFFFFF"
 				},
+				"dd_show": {
+					"type": "dropdown",
+					"left": 446,
+					"top": 222,
+					"width": 170,
+					"height": 24,
+					"dataSource": "Form.dd_show",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onDataChange"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
 				"t_cmpTitle": {
 					"type": "input",
-					"left": 446,
-					"top": 224,
-					"width": 250,
-					"height": 20,
+					"left": 624,
+					"top": 225,
+					"width": 72,
+					"height": 18,
 					"dataSource": "Form.cmpTitle",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
@@ -1930,7 +2048,7 @@
 					"fill": "transparent",
 					"hideFocusRing": true,
 					"fontFamily": "Helvetica Neue",
-					"fontSize": 13,
+					"fontSize": 12,
 					"textAlign": "left",
 					"multiline": "no",
 					"fontWeight": "bold"
@@ -3240,7 +3358,7 @@
 					"type": "input",
 					"left": 34,
 					"top": 312,
-					"width": 700,
+					"width": 400,
 					"height": 18,
 					"dataSource": "Form.resTitle",
 					"dataSourceTypeHint": "text",
@@ -3254,6 +3372,33 @@
 					"textAlign": "left",
 					"multiline": "no",
 					"fontWeight": "bold"
+				},
+				"dd_new": {
+					"type": "dropdown",
+					"left": 500,
+					"top": 310,
+					"width": 160,
+					"height": 24,
+					"dataSource": "Form.dd_new",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onDataChange"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"btn_edit": {
+					"type": "button",
+					"left": 668,
+					"top": 309,
+					"width": 124,
+					"height": 26,
+					"text": "Edit…",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
 				},
 				"btn_open": {
 					"type": "button",

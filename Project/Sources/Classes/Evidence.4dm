@@ -92,10 +92,12 @@ Function evidenceScript() : Collection
 		{do: "goto"; page: 2; shot: "05-route"}; {do: "hitsHere"; pic: "pic_month"; w: 780; h: 518; want: "bk-@"; min: 30}; {do: "hitsHere"; pic: "pic_map"; w: 458; h: 366; want: "bk-@"; min: 11}; {do: "perform"; at: 3; shot: "06-company-cover"}; {do: "checkCover"}; {do: "hitsHere"; pic: "pic_matrix"; w: 900; h: 500; want: "p-@"; min: 13}; {do: "perform"; at: 4; shot: "07-load"}; {do: "checkLoad"}; \
 		{do: "perform"; at: 5; shot: "08-money-corrected"}; {do: "checkMoney"}; {do: "hitsHere"; pic: "pic_budget"; w: 366; h: 296; want: "cat-@"; min: 6}; {do: "perform"; at: 6; shot: "09-tour-book"}; {do: "checkPdf"}; {do: "perform"; at: 7; shot: "10-find"}; {do: "hitsHere"; pic: "pic_facets"; w: 332; h: 134; want: "fc-@"; min: 3}; {do: "searches"}; {do: "stopTour"}; \
 		{do: "absenceDialog"}; {do: "reliefDialog"}; {do: "pencilDialog"}; {do: "deductionDialog"}; {do: "resetDialog"}; \
+		{do: "register"; part: "newVenue"}; {do: "register"; part: "newStock"}; {do: "register"; part: "newPerson"}; {do: "register"; part: "newProduction"; shot: "29-new-show-on-venues"}; {do: "register"; part: "book"; shot: "30-new-show-confirmed"}; \
+		{do: "register"; part: "contract"}; {do: "register"; part: "repair"}; {do: "register"; part: "conflict"}; {do: "register"; part: "removal"}; {do: "register"; part: "findRecords"; shot: "35-find-register"}; \
 		{do: "documents"}; {do: "live"; shot: "11-settings"}; \
-		{do: "look"; family: 0; mode: 2; accent: 0}; {do: "goto"; page: 1; shot: "12-blackout-board"}; {do: "perform"; at: 1; shot: "13-blackout-venues"}; {do: "goto"; page: 3; shot: "14-blackout-company"}; \
-		{do: "stopTour"}; {do: "look"; family: 1; mode: 1; accent: 2}; {do: "goto"; page: 2; shot: "15-matinee-route"}; {do: "goto"; page: 6; shot: "16-matinee-money"}; \
-		{do: "look"; family: 2; mode: 2; accent: 1}; {do: "goto"; page: 4; shot: "17-ghostlight-load"}]
+		{do: "look"; family: 0; mode: 2; accent: 0}; {do: "goto"; page: 1; shot: "12-blackout-board"}; {do: "perform"; at: 1; shot: "13-blackout-venues"}; {do: "goto"; page: 3; shot: "14-blackout-company"}; {do: "register"; part: "look"; name: "36-blackout-edit-production"}; \
+		{do: "stopTour"}; {do: "look"; family: 1; mode: 1; accent: 2}; {do: "goto"; page: 2; shot: "15-matinee-route"}; {do: "goto"; page: 6; shot: "16-matinee-money"}; {do: "register"; part: "look"; name: "37-matinee-edit-venue"}; \
+		{do: "look"; family: 2; mode: 2; accent: 1}; {do: "goto"; page: 4; shot: "17-ghostlight-load"}; {do: "register"; part: "look"; name: "38-ghostlight-edit-person"}]
 
 Function verifyScript() : Collection
 	return [{do: "persisted"; shot: "18-reopened"}]
@@ -190,6 +192,61 @@ Function searches($m : cs.MainController; $o : Object)
 	This.check("CSV export"; $p.export().size>100; "")
 	$p.open(Form.results.query("kind = :1"; "Booking").first())
 	This.check("opening a result selects its booking"; ($m.page=1) && ($m.booking.venue.city="Hexham"); $m.booking.number)
+
+// ------------------------------------------------------------- the record editor
+Function register($m : cs.MainController; $o : Object)
+	var $x : cs.RegisterEvidence:=cs.RegisterEvidence.new($m)
+	If ($o.name#Null)
+		$x[$o.part]($o.name)
+	Else
+		$x[$o.part]()
+	End if
+
+// The other person: saves a venue while the editor is open on it
+Function elsewhere()
+	var $d; $r : Object
+	$d:=cs.RecordService.me.open("venue"; ds.Venue.query("code = :1"; "TRUR").first().ID)
+	$d.phone:="01632 960 777"
+	$r:=cs.RecordService.me.save($d)
+	This.check("somebody else saves first"; $r.success; String($r.message))
+
+// Works through the queue while the editor is on screen
+Function editStep($d : cs.EditDialog)
+	var $o; $r : Object
+	If (This.queue.length=0)
+		CANCEL
+		return 
+	End if
+	$o:=This.queue.shift()
+	Case of
+		: ($o.do="shot")
+			This.shot($o.name)
+			This.check("on screen: "+$o.name; FORM Get current page=(cs.RecordService.me.kinds().indexOf(Form.kind)+1); Form.title)
+		: ($o.do="set")
+			Form.d[$o.key]:=$o.value
+			$d.touched()
+		: ($o.do="run")
+			$o.work.call(Null; $d)
+		: ($o.do="press")
+			$d.handle({code: On Clicked; objectName: $o.button})
+		: ($o.do="refuse")
+			$r:=$d.save()
+			This.check($o.name; Not($r.success) && Not(Bool($r.consent)) && (Form.error#""); Form.error)
+		: ($o.do="effects")
+			$r:=$d.save()
+			This.check($o.name; Bool($r.consent) && (Position($o.want; Form.effects)>0); Form.effects)
+		: ($o.do="ok")
+			$r:=$d.save()
+			This.check($o.name; $r.success; String($r.message)+String($r.label))
+			If ($r.success)
+				ACCEPT
+				return 
+			End if
+		: ($o.do="cancel")
+			CANCEL
+			return 
+	End case
+	SET TIMER(25)
 
 // ------------------------------------------------------------- real dialogs
 // dialogStep works through the queue while the dialog is on screen.
@@ -303,7 +360,10 @@ Function live($m : cs.MainController; $o : Object)
 	$v:=ds.Venue.query("code = :1"; "HEXH").first()
 	$r:=cs.WeatherAPI.new().refresh($v; !2027-02-16!; !2027-02-20!)
 	This.check("live: Open-Meteo"; $r.success; $r.message)
-	$r:=cs.PlaceAPI.new().locate($v.ID; "Tyne Green Road, Hexham")
+	This.queue:=[{do: "ok"; name: "the effects of a new position are agreed to"}]
+	Form.focusID:=$v.ID
+	$r:=$m.pages[4].locate()
+	This.queue:=[]
 	This.check("live: Nominatim"; $r.success; $r.message)
 	$v.reload()
 	$r:=cs.PlaceAPI.new().bedsNear($v)
@@ -315,7 +375,8 @@ Function persisted($m : cs.MainController; $o : Object)
 	$s:=ds.Settlement.query("booking.venue.code = :1 and booking.startsOn = :2 order by version"; "PERT"; !2027-02-02!)
 	This.check("after reopening: settlement v2 is there"; ($s.length=2) && ($s[1].version=2); $s[1].number)
 	This.check("after reopening: Canterbury is confirmed"; ds.Booking.query("venue.code = :1 and startsOn = :2"; "CANT"; !2027-03-02!).first().status="confirmed"; "")
-	This.check("after reopening: the seed did not run again"; ds.Production.all().length=3; String(ds.Booking.all().length)+" bookings")
+	This.check("after reopening: the seed did not run again"; ds.Production.all().length=4; String(ds.Booking.all().length)+" bookings")
+	cs.RegisterEvidence.new($m).persisted()
 	This.check("after reopening: theme and kept search are remembered"; ($m.prefs.current.family="ghostlight") && ($m.prefs.current.savedSearches.length=1); $m.theme.name)
 	This.check("after reopening: documents match their checksums"; ds.IssuedDocument.all().toCollection("ID").extract("ID").every(Formula(cs.DocumentService.me.verify(ds.IssuedDocument.get($1.value)))); String(ds.IssuedDocument.all().length)+" documents")
 	$m.go(7)

@@ -110,7 +110,9 @@ Function _pencil($data : Object) : Object
 	$p:=ds.Production.get($data.productionID)
 	$v:=ds.Venue.get($data.venueID)
 	cs.Db.me.require($p#Null; "Choose a production.")
+	cs.Db.me.require(Not($p.retired); $p.title+" is retired. Bring it back before booking it.")
 	cs.Db.me.require(($v#Null) && ($v.code#"BASE"); "Choose a venue.")
+	cs.Db.me.require(Not($v.retired); $v.name+" is retired. Bring it back before booking it.")
 	cs.Db.me.require(($data.startsOn#!00-00-00!) && ($data.endsOn>=$data.startsOn); "The last day must be on or after the first day.")
 	cs.Db.me.require(($data.endsOn-$data.startsOn)<21; "A single booking cannot run for more than three weeks.")
 	cs.Db.me.require(["guarantee"; "split"; "versus"].indexOf($data.dealType)>=0; "Choose a deal type.")
@@ -238,6 +240,16 @@ Function _cancel($bookingID : Integer; $reason : Text) : Object
 	cs.Db.me.audit("Booking"; $b.ID; "cancelled"; $from; "cancelled"; $reason)
 	return {bookingID: $b.ID}
 
+// Closed bookings from before terms were kept: note them now, ahead of a change to venue or production
+Function freeze($bookings : 4D.EntitySelection)
+	var $b : cs.BookingEntity
+	For each ($b; $bookings.query("status in :1"; ["played"; "settled"]))
+		If ($b.asPlayed=Null)
+			$b.asPlayed:=$b.terms
+			cs.Db.me.save($b)
+		End if
+	End for each
+
 // ------------------------------------------------------------- played
 Function markPlayed($bookingID : Integer) : Object
 	return cs.Db.me.atomic(This; This._markPlayed; [$bookingID])
@@ -266,6 +278,7 @@ Function _markPlayed($bookingID : Integer) : Object
 		$j.status:="arrived"
 		cs.Db.me.save($j)
 	End if
+	$b.asPlayed:=$b.terms
 	$b.status:="played"
 	$b.playedOn:=cs.Fmt.me.today()
 	cs.Db.me.save($b)

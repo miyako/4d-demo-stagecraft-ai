@@ -71,7 +71,9 @@ Function nav($names : Collection; $active : Integer; $w : Integer; $h : Integer)
 Function strip($from : Date; $days : Integer; $selectedID : Integer; $w : Integer; $h : Integer) : Text
 	var $s; $fill; $style; $name : Text
 	var $left; $cw; $x; $y; $bw; $laneH : Real
-	var $i; $n : Integer
+	var $i; $n; $id; $more : Integer
+	var $gap : Real
+	var $shows : Collection
 	var $d; $today : Date
 	var $p : 4D.Entity
 	var $b : cs.BookingEntity
@@ -91,38 +93,46 @@ Function strip($from : Date; $days : Integer; $selectedID : Integer; $w : Intege
 			$s+=This.label($x+3; 11; This.f.monthName(Month of($d))+(((Month of($d)=1) || ($i=0)) ? (" "+String(Year of($d))) : ""); 10; This.c.text; "font-weight=\"bold\"")
 		End if
 	End for
-	For each ($p; ds.Production.query("openedOn <= :1 and closesOn >= :2 order by openedOn"; $from+$days; $from))
-		$y:=28+($n*($laneH+6))
-		If ($n<2)
-			$s+=This.rect($left; $y; $w-$left-14; $laneH; This.c.card; "rx=\"4\" opacity=\"0.55\"")
-			$s+=This.label(16; $y+14; $p.title; 11.5; This.c.text; "font-weight=\"bold\"")
+	$shows:=This.lanes($from; $from+$days; $selectedID)
+	$gap:=$shows.length>2 ? 3 : 6
+	$laneH:=$shows.length>2 ? ((($h-28)/$shows.length)-$gap) : 32
+	$more:=ds.Production.query("openedOn <= :1 and closesOn >= :2"; $from+$days; $from).length-$shows.length
+	If ($more>0)
+		$s+=This.label($w-16; 11; "+"+This.f.plural($more; "more show"; "more shows"); 10; This.c.muted; "text-anchor=\"end\"")
+	End if
+	For each ($id; $shows)
+		$p:=ds.Production.get($id)
+		$y:=28+($n*($laneH+$gap))
+		$s+=This.rect($left; $y; $w-$left-14; $laneH; This.c.card; "rx=\"4\" opacity=\"0.55\"")
+		$s+=This.label(16; $y+14; $p.title; 11.5; This.c.text; "font-weight=\"bold\"")
+		If ($laneH>30)
 			$s+=This.label(16; $y+27; This.f.clip($p.strapline; 24); 9; This.c.muted; "")
-			For each ($b; $p.bookings.query("status # :1 and startsOn < :2 and endsOn >= :3"; "cancelled"; $from+$days; $from))
-				$x:=$left+(($b.startsOn-$from)*$cw)
-				$bw:=($b.endsOn-$b.startsOn+1)*$cw
-				If ($x<$left)
-					$bw:=$bw-($left-$x)
-					$x:=$left
-				End if
-				$fill:=$p.color
-				$style:="rx=\"3\""
-				$name:="#FFFFFF"
-				Case of
-					: ($b.status="pencilled")
-						$fill:=This.c.card
-						$name:=This.c.text
-						$style:="rx=\"3\" stroke=\""+$p.color+"\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\""
-					: ($b.status="settled")
-						$style:="rx=\"3\" opacity=\"0.62\""
-				End case
-				$s+=This.rect($x+0.5; $y+3; $bw-1; $laneH-6; $fill; $style)
-				$s+=This.label($x+5; $y+20; This.f.clip($b.venue.city; Int(($bw-6)/5.4)); 9.5; $name; "")
-				If ($b.ID=$selectedID)
-					$s+=This.rect($x-1; $y+1; $bw+2; $laneH-2; "none"; "rx=\"5\" stroke=\""+This.c.accent+"\" stroke-width=\"3\"")
-				End if
-				$s+=This.hot($x; $y; $bw; $laneH; "bk-"+String($b.ID))
-			End for each
 		End if
+		For each ($b; $p.bookings.query("status # :1 and startsOn < :2 and endsOn >= :3"; "cancelled"; $from+$days; $from))
+			$x:=$left+(($b.startsOn-$from)*$cw)
+			$bw:=($b.endsOn-$b.startsOn+1)*$cw
+			If ($x<$left)
+				$bw:=$bw-($left-$x)
+				$x:=$left
+			End if
+			$fill:=$p.color
+			$style:="rx=\"3\""
+			$name:="#FFFFFF"
+			Case of
+				: ($b.status="pencilled")
+					$fill:=This.c.card
+					$name:=This.c.text
+					$style:="rx=\"3\" stroke=\""+$p.color+"\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\""
+				: ($b.status="settled")
+					$style:="rx=\"3\" opacity=\"0.62\""
+			End case
+			$s+=This.rect($x+0.5; $y+3; $bw-1; $laneH-6; $fill; $style)
+			$s+=This.label($x+5; $y+($laneH/2)+4; This.f.clip($b.venue.city; Int(($bw-6)/5.4)); 9.5; $name; "")
+			If ($b.ID=$selectedID)
+				$s+=This.rect($x-1; $y+1; $bw+2; $laneH-2; "none"; "rx=\"5\" stroke=\""+This.c.accent+"\" stroke-width=\"3\"")
+			End if
+			$s+=This.hot($x; $y; $bw; $laneH; "bk-"+String($b.ID))
+		End for each
 		$n+=1
 	End for each
 	$s+=This.label(16; 18; "‹ earlier"; 10.5; This.c.muted; "")+This.hot(8; 2; 54; 24; "strip-back")
@@ -133,6 +143,19 @@ Function strip($from : Date; $days : Integer; $selectedID : Integer; $w : Intege
 		$s+="<path d=\"M"+This.f.n($x-6)+" 14 L"+This.f.n($x+6)+" 14 L"+This.f.n($x)+" 22 Z\" fill=\""+This.c.accent+"\"/>"
 	End if
 	return $s+"</svg>"
+
+// Up to four productions with dates in the period; the one of the selected booking is always there
+Function lanes($from : Date; $to : Date; $selectedID : Integer) : Collection
+	var $ids : Collection
+	var $b : cs.BookingEntity:=ds.Booking.get($selectedID)
+	$ids:=ds.Production.query("openedOn <= :1 and closesOn >= :2 order by openedOn, ID"; $to; $from).toCollection("ID").extract("ID")
+	If (($b#Null) && ($ids.indexOf($b.productionID)<0) && ($b.startsOn<$to) && ($b.endsOn>=$from))
+		$ids.push($b.productionID)
+	End if
+	If (($ids.length>4) && ($b#Null) && ($ids.indexOf($b.productionID)>3))
+		$ids:=$ids.slice(0; 3).push($b.productionID)
+	End if
+	return $ids.slice(0; 4)
 
 // ------------------------------------------------------------- call board
 Function lifecycle($status : Text; $w : Integer; $h : Integer) : Text
@@ -255,6 +278,9 @@ Function month($first : Date; $selectedID : Integer; $w : Integer; $h : Integer)
 	var $shows : Integer
 	var $o : Object
 	var $times : Collection
+	var $lanes : Collection:=[]
+	var $n : Integer
+	var $bookings : cs.BookingSelection
 	$today:=This.f.today()
 	$start:=This.f.monday($first)
 	$rows:=((Add to date($first; 0; 1; 0)-1-$start)\7)+1
@@ -279,16 +305,24 @@ Function month($first : Date; $selectedID : Integer; $w : Integer; $h : Integer)
 			$s+=This.label($x+$cw-7; $y+15; This.f.clip($o.name; 14)+" "+$o.country; 8.5; This.c.bad; "text-anchor=\"end\"")
 		End if
 	End for
-	For each ($b; ds.Booking.query("status # :1 and startsOn < :2 and endsOn >= :3 order by productionID, startsOn"; "cancelled"; $start+($rows*7); $start))
-		$lane:=$b.production.code="SALT" ? 0 : 1
+	$bookings:=ds.Booking.query("status # :1 and startsOn < :2 and endsOn >= :3 order by production.openedOn, productionID, startsOn"; "cancelled"; $start+($rows*7); $start)
+	// every show with dates this month has its own row; with one or two shows the rows are tall
+	For each ($b; $bookings)
+		If ($lanes.indexOf($b.productionID)<0)
+			$lanes.push($b.productionID)
+		End if
+	End for each
+	$n:=This.f.most(2; $lanes.length)
+	For each ($b; $bookings)
+		$lane:=$lanes.indexOf($b.productionID)
 		For ($i; 0; $b.endsOn-$b.startsOn)
 			$d:=$b.startsOn+$i
 			If (($d>=$start) && ($d<($start+($rows*7))))
 				$col:=($d-$start)%7
 				$row:=($d-$start)\7
 				$x:=$col*$cw
-				$by:=22+($row*$ch)+22+($lane*(($ch-26)/2))
-				$bw:=($ch-32)/2
+				$by:=22+($row*$ch)+22+($lane*(($ch-26)/$n))
+				$bw:=(($ch-26)/$n)-3
 				$shows:=$perfs.query("bookingID = :1 and onDate = :2"; $b.ID; $d).length
 				$times:=$perfs.query("bookingID = :1 and onDate = :2"; $b.ID; $d).orderBy("startMin").extract("startMin")
 				If ($b.status="pencilled")
@@ -516,6 +550,13 @@ Function truck($t : Object; $v : 4D.Entity; $status : Text; $w : Integer; $h : I
 // ------------------------------------------------------------- venues
 // Up to three stages drawn to one scale, with the production's footprint on each.
 Function stagePlans($p : 4D.Entity; $rows : Collection; $w : Integer; $h : Integer) : Text
+	return This.stageColumns($p; $rows; $w; $h; 3)
+
+// The same drawing for one stage across the whole width, for the venue editor
+Function stageAlone($p : 4D.Entity; $o : Object; $w : Integer; $h : Integer) : Text
+	return This.stageColumns($p; [$o]; $w; $h; 1)
+
+Function stageColumns($p : 4D.Entity; $rows : Collection; $w : Integer; $h : Integer; $cols : Integer) : Text
 	var $s; $edge : Text
 	var $i; $n : Integer
 	var $o; $c : Object
@@ -525,15 +566,15 @@ Function stagePlans($p : 4D.Entity; $rows : Collection; $w : Integer; $h : Integ
 		return $s+This.label($w/2; $h/2; "Tick up to three venues to compare their stages."; 13; This.c.muted; "text-anchor=\"middle\"")+"</svg>"
 	End if
 	$n:=$rows.length
-	$cw:=$w/3
-	$s+="<g transform=\"translate("+This.f.n((3-$n)*$cw/2)+" 0)\">"  // one or two stages stand in the middle
-	$k:=This.f.least(($cw-34)/This.f.most(16; $rows.max("stageW")); ($h-206)/This.f.most(11; $rows.max("stageD")))
+	$cw:=$w/$cols
+	$s+="<g transform=\"translate("+This.f.n(($cols-$n)*$cw/2)+" 0)\">"  // one or two stages stand in the middle
+	$k:=This.f.least(($cw-34)/This.f.most(16; This.f.most($p.stageW; $rows.max("stageW"))); ($h-206)/This.f.most(11; This.f.most($p.stageD; $rows.max("stageD"))))
 	For ($i; 0; $n-1)
 		$o:=$rows[$i]
 		$cx:=($i*$cw)+($cw/2)
-		$top:=52
 		$sw:=$o.stageW*$k
 		$sd:=$o.stageD*$k
+		$top:=52+This.f.most(0; ($p.stageD*$k)-$sd)  // a set deeper than the stage stays clear of the heading
 		If ($i>0)
 			$s+=This.line($i*$cw; 8; $i*$cw; $h-8; This.c.line; "")
 		End if

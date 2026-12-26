@@ -46,13 +46,55 @@ The band at the bottom gives a hint, or the walkthrough.
 
 ![Documents](screenshots/09-tour-book.png)
 
-**Find (⌘8).** Words, kind, state, dates and seats together. Chips narrow the result. Keep a search under a name, or export the list as CSV. Double-click a record to open it where it belongs. *Find anything* in the bar searches from every page.
+**Find (⌘8).** Words, kind, state, dates and seats together. Chips narrow the result. Keep a search under a name, or export the list as CSV. Double-click a record to open it where it belongs, or press *Edit…*. *Find anything* in the bar searches from every page.
 
 ![Find](screenshots/10-find.png)
 
 **Settings (⌘9).** Theme, light or dark, accent, row height, first page, working date, public services and their log, and the rebuild of the demonstration season.
 
 ![Settings](screenshots/11-settings.png)
+
+## Create and edit records
+
+| Record | Create | Edit |
+|---|---|---|
+| Production | Route ▸ *New show…* | Route ▸ *Edit show…* |
+| Venue | Venues ▸ *New venue…* | Venues ▸ *Edit this venue…* |
+| Person | Company ▸ *New person…* | Company ▸ *Edit person…* |
+| Stock | Load ▸ *New item…* | Load ▸ *Edit item…* |
+| Any of them | Find ▸ *New record…* | Find ▸ *Edit…* |
+
+Leave the code empty to get one. It cannot be changed later.
+
+**Production.** The show, what it needs from a stage, its parts and posts, who can play them (the principal first, then the understudies), its kit list and its budget.
+
+![Production](screenshots/36-blackout-edit-production.png)
+
+**Venue.** The house and its stage, drawn to scale against a show of your choice. *Look up* finds the position from the address; driving times need it.
+
+![Venue](screenshots/37-matinee-edit-venue.png)
+
+**Person.** Contact, driving licence and contracts. Without a contract nobody is called. Parts are given in the production's screen. For a raise, add a contract from a later day: played weeks keep their wages.
+
+**Stock.** Pieces owned and in repair, weight, space and hire price. On the right, the shows that carry the item and the lists it is on.
+
+**A new show, from start to first night:** create the people, the stock and the production; add each person's contract for the show; choose the show on the Venues page, tick a venue and pencil it; confirm on the Call board.
+
+### When a change touches confirmed bookings
+
+Nothing is saved at first. The box at the bottom lists what would happen, for example calls recast, new gaps in the cast or pieces short. *Save with these effects* goes ahead; *Close* leaves everything as it was.
+
+![Effects](screenshots/32-edit-stock-effects.png)
+
+Settled weeks, issued documents and loaded trucks do not change.
+
+### When somebody else was faster
+
+If the record changed after you opened it, nothing is saved. *Open the current version* shows it; make your change again.
+
+### Delete or retire
+
+*Delete…* asks for a second click and works only for a record nothing refers to. Otherwise the reason is shown. *Retire* keeps the record and its history but no longer offers it. A record still needed by a coming booking cannot be retired. Retired records are found with Find ▸ State ▸ *retired*, and can be brought back there with *Edit…*.
 
 ## Start again
 

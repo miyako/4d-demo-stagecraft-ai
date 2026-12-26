@@ -1,4 +1,4 @@
-// Route: a month of both tours, the map and the trucks.
+// Route: a month of every tour, the map and the trucks.
 property main : cs.MainController
 property month : Date
 
@@ -55,9 +55,24 @@ Function handle($n : Text; $e : Object)
 		: ($n="lb_legs") && ($e.code=On Double Clicked) && (Form.legs_item#Null)
 			This.main.select(Form.legs_item.bookingID)
 			This.main.refresh()
+		: ($n="btn_showNew")
+			This.newShow()
+		: ($n="btn_showEdit")
+			If (This.main.booking#Null)
+				This.main.edit("production"; This.main.booking.productionID)
+			End if
 		: ($n="btn_driver")
 			This.drive()
 	End case
+
+// A new show has no dates yet, so the next step is a venue
+Function newShow()
+	var $r : Object:=This.main.edit("production"; 0)
+	If (($r#Null) && $r.created)
+		This.main.pages[4].showID:=$r.id
+		This.main.pages[4].proposeDates()
+		This.main.go(5)
+	End if
 
 Function drive() : Object
 	var $r : Object

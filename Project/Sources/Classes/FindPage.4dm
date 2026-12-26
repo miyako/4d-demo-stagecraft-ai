@@ -8,7 +8,8 @@ Class constructor($main : cs.MainController)
 	This.all:=[]
 	Form.results:=[]
 	Form.dd_qKind:={values: cs.SearchService.me.kinds(); index: 0}
-	Form.dd_qStatus:={values: ["Any"; "pencilled"; "confirmed"; "played"; "settled"; "cancelled"; "scheduled"; "current"; "superseded"]; index: 0}
+	Form.dd_qStatus:={values: ["Any"; "pencilled"; "confirmed"; "played"; "settled"; "cancelled"; "scheduled"; "current"; "superseded"; "retired"]; index: 0}
+	Form.dd_new:={values: ["New record…"; "Production"; "Venue"; "Person"; "Stock item"]; ids: [""; "production"; "venue"; "person"; "stock"]; index: 0}
 	This.clear()
 
 Function clear()
@@ -63,6 +64,14 @@ Function handle($n : Text; $e : Object)
 			This.keep()
 		: ($n="btn_csv")
 			This.export()
+		: ($n="dd_new")
+			$id:=Form.dd_new.ids[Form.dd_new.index]
+			Form.dd_new.index:=0
+			If ($id#"")
+				This.main.edit($id; 0)
+			End if
+		: ($n="btn_edit")
+			This.edit(Form.results_item)
 		: ($n="btn_open") || (($n="lb_res") && ($e.code=On Double Clicked))
 			This.open(Form.results_item)
 		: ($n="lb_saved") && ($e.code=On Double Clicked) && (Form.saved_item#Null)
@@ -113,6 +122,21 @@ Function export() : 4D.File
 	End if
 	return $file
 
+// The four kinds of the register have an editor; everything else is changed on its own page
+Function edit($o : Object) : Object
+	var $kinds : Object:={Production: "production"; Venue: "venue"; Person: "person"; Equipment: "stock"}
+	var $k : Text
+	If ($o=Null)
+		This.main.say("Choose a record first."; True)
+		return Null
+	End if
+	$k:=$o.kind
+	If ($kinds[$k]=Null)
+		This.main.say("Productions, venues, people and stock are edited here. Open a "+Lowercase($k)+" to work on it."; True)
+		return Null
+	End if
+	return This.main.edit($kinds[$k]; $o.ID)
+
 // Every kind of record has a place where it makes sense
 Function open($o : Object)
 	var $m : cs.MainController:=This.main
@@ -127,6 +151,16 @@ Function open($o : Object)
 		$m.select($o.bookingID)
 	End if
 	Case of
+		: ($o.kind="Production")
+			$k:=ds.Booking.query("productionID = :1 and status # :2 order by startsOn desc"; $o.ID; "cancelled").first()
+			If ($k#Null)
+				$m.select($k.ID)
+				$m.go(2)
+			Else
+				$m.pages[4].showID:=$o.ID
+				$m.pages[4].proposeDates()
+				$m.go(5)
+			End if
 		: ($o.kind="Booking")
 			$m.go(1)
 		: ($o.kind="Performance")
@@ -141,17 +175,29 @@ Function open($o : Object)
 		: ($o.kind="Venue")
 			$m.pages[4].ticked:=[$o.ID]
 			$m.go(5)
+		: ($o.kind="Person") && (This.stage($o.ID)=0)
+			$m.edit("person"; $o.ID)
 		: ($o.kind="Person")
 			$m.pages[2].personID:=$o.ID
-			$k:=ds.Contract.query("personID = :1 order by startsOn desc"; $o.ID).first()
-			If (($k#Null) && ($k.productionID#$m.booking.productionID))
-				var $b : cs.BookingEntity
-				$b:=ds.Booking.query("productionID = :1 and status in :2 and startsOn <= :3 order by startsOn desc"; $k.productionID; cs.BookingService.me.live(); cs.Fmt.me.today()).first()
-				If ($b#Null)
-					$m.select($b.ID)
-				End if
-			End if
+			$m.select(This.stage($o.ID))
 			$m.go(3)
 		: ($o.kind="Equipment")
-			$m.go(4)
+			$m.edit("stock"; $o.ID)
 	End case
+
+// The booking whose company page shows a person: the selected one if it can, else their latest
+Function stage($personID : Integer) : Integer
+	var $b : cs.BookingEntity:=This.main.booking
+	var $k : 4D.Entity
+	For each ($k; ds.Contract.query("personID = :1 order by startsOn desc"; $personID))
+		If (($b#Null) && ($k.productionID=$b.productionID) && ($k.startsOn<=$b.endsOn) && ($k.endsOn>=$b.startsOn))
+			return $b.ID
+		End if
+	End for each
+	For each ($k; ds.Contract.query("personID = :1 order by startsOn desc"; $personID))
+		$b:=ds.Booking.query("productionID = :1 and status in :2 and startsOn <= :3 and endsOn >= :4 order by startsOn desc"; $k.productionID; cs.BookingService.me.live(); $k.endsOn; $k.startsOn).first()
+		If ($b#Null)
+			return $b.ID
+		End if
+	End for each
+	return 0

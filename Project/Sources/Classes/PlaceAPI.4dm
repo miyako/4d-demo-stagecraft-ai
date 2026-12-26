@@ -12,7 +12,8 @@ Function parsePlaces($json : Collection) : Collection
 	End for each
 	return $out
 
-Function locate($venueID : Integer; $query : Text) : Object
+// The first match for an address: {success; message; label; latitude; longitude; fetchedAt}
+Function find($query : Text) : Object
 	var $res : Object
 	var $hits : Collection
 	If (Length($query)<4)
@@ -30,17 +31,7 @@ Function locate($venueID : Integer; $query : Text) : Object
 	If ($hits.length=0)
 		return {success: False; message: "OpenStreetMap does not know “"+$query+"”."}
 	End if
-	return cs.Db.me.atomic(This; This.storeLocation; [$venueID; $hits[0]; $res.fetchedAt])
-
-Function storeLocation($venueID : Integer; $hit : Object; $stamp : Text) : Object
-	var $v : cs.VenueEntity:=ds.Venue.get($venueID)
-	cs.Db.me.require($v#Null; "Choose a venue first.")
-	$v.latitude:=$hit.latitude
-	$v.longitude:=$hit.longitude
-	$v.geoSource:="OpenStreetMap Nominatim"
-	$v.geocodedAt:=$stamp
-	cs.Db.me.save($v)
-	return {message: "Located: "+$hit.label; label: $hit.label}
+	return {success: True; message: "Found: "+$hits[0].label; label: $hits[0].label; latitude: $hits[0].latitude; longitude: $hits[0].longitude; fetchedAt: $res.fetchedAt}
 
 Function parseNearby($json : Object; $lat : Real; $lon : Real) : Collection
 	var $out : Collection:=[]

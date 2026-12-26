@@ -1,7 +1,11 @@
 PASS after reopening: settlement v2 is there [ST-0016]
 PASS after reopening: Canterbury is confirmed
-PASS after reopening: the seed did not run again [35 bookings]
+PASS after reopening: the seed did not run again [36 bookings]
+PASS after reopening: the new show has its parts, cast and kit [TIN]
+PASS after reopening: the new venue, person and item are there
+PASS after reopening: edits, stock in repair and the retired venue are kept
+PASS after reopening: the new booking is confirmed
 PASS after reopening: theme and kept search are remembered [Ghostlight]
 PASS after reopening: documents match their checksums [22 documents]
 PASS on screen: 18-reopened [Documents]
-TOTAL 6 failed 0
+TOTAL 10 failed 0

@@ -17,7 +17,7 @@ Function refused($name : Text; $r : Object; $words : Text)
 
 Function run() : Collection
 	var $t : Text
-	For each ($t; ["seed"; "arithmetic"; "drives"; "schedule"; "bookings"; "rollback"; "company"; "packing"; "settlement"; "costs"; "documents"; "search"; "services"; "preferences"; "colours"; "drawings"; "pdf"; "reset"])
+	For each ($t; ["seed"; "arithmetic"; "drives"; "schedule"; "bookings"; "rollback"; "company"; "packing"; "settlement"; "costs"; "documents"; "search"; "services"; "preferences"; "colours"; "drawings"; "pdf"; "register"; "reset"])
 		This.group:=$t
 		Try
 			This[$t]()
@@ -540,6 +540,9 @@ Function pdf()
 		$r:=cs.PdfRenderer.new().render($d; $file)
 		This.check($d.kind+" is written"; $r.success && ($file.size>8000); $r.message+", "+String($file.size\1024)+" KB")
 	End for each
+
+Function register()
+	cs.RecordTests.new(This).run()
 
 Function reset()
 	var $before : Integer:=ds.AppMeta.query("metaKey = :1"; "seedVersion").first().ID

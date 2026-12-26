@@ -39,6 +39,7 @@ stateDiagram-v2
 | Settlement, issued document | current → superseded |
 | Absence | recorded → withdrawn |
 | Performance | scheduled → played |
+| Production, venue, person, stock | in use → retired → in use |
 
 Several pencils may compete for the same week, ranked in order of arrival. Only one booking can be confirmed; confirming it releases the production's other pencils on those dates.
 
@@ -63,6 +64,15 @@ due            = company share − recharges + credits
 
 Example from the walkthrough: £37,440.00 gross at 20% leaves £31,200.00; card fees of £748.80 leave £30,451.20; 70% is £21,315.84, more than the £12,500 guarantee; recharges of £730.00 leave **£20,585.84**.
 
+**The register** is what bookings refer to: productions, venues, people and stock.
+
+- An edit that changes a confirmed booking to come needs consent to its exact effects. If the effects change in between, it asks again.
+- History stays. A closed booking keeps the seats, get-in and running times it was played with; a loaded truck keeps its load and weights; the contract of a played week keeps its wages; a part that was played is retired, not deleted.
+- A record that is referred to cannot be deleted. A record a coming booking needs cannot be retired.
+- Codes are unique and permanent.
+- The workshop, where the trucks start, cannot be retired or deleted.
+- Moving a venue by more than two kilometres drops the beds and weather looked up for the old position.
+
 **Costs** are never edited. A wrong cost is cancelled by an equal and opposite entry.
 
 ## Units of work
@@ -78,4 +88,6 @@ Each runs in one transaction. A thrown error or a refused save rolls back everyt
 | Load, unload | list, journey, audit | refused |
 | Settle | settlement version, earlier version superseded, booking, document, audit | returns the existing statement |
 | Issue document | snapshot, number, earlier version superseded | returns the existing document when nothing changed |
+| Save a production, venue, person or item | the record, its parts, casting, contracts, kit or budget; calls, packing lists and journeys of confirmed bookings; audit | refused if the record changed since it was opened |
+| Retire, bring back, delete | the record and what belongs only to it, audit | refused |
 | Refresh a public service | cached rows of that key | replaced only after a complete answer was parsed |

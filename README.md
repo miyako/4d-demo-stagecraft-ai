@@ -17,6 +17,7 @@ Production management for a touring theatre company, as a native 4D 21.3 desktop
 - **Money.** Box office returns, settlement by contract, corrected versions, budget.
 - **Documents.** Tour book, venue settlement, packing list, call sheet and venue comparison as numbered, versioned PDFs.
 - **Find.** Combined criteria, chips, kept searches, CSV export.
+- **Editing.** Create and change productions, venues, people and stock. A change that touches confirmed weeks lists its effects before it is saved; settled weeks and issued papers stay as they are.
 - Three theme families in light and dark, and an eight-step walkthrough on real records.
 - Nager.Date, Open-Meteo and OpenStreetMap, cached and logged. No plug-ins, no web server, no keys.
 
@@ -24,6 +25,7 @@ Production management for a touring theatre company, as a native 4D 21.3 desktop
 |---|---|
 | ![Venues](docs/screenshots/03-venue-comparison.png) | ![Company](docs/screenshots/06-company-cover.png) |
 | ![Load](docs/screenshots/07-load.png) | ![Money](docs/screenshots/08-money-corrected.png) |
+| ![Editing a production](docs/screenshots/27-edit-production.png) | ![Effects of an edit](docs/screenshots/32-edit-stock-effects.png) |
 | ![Route](docs/screenshots/15-matinee-route.png) | ![Blackout](docs/screenshots/13-blackout-venues.png) |
 
 ## Install and launch
@@ -69,7 +71,7 @@ Scripts/test.sh
 Scripts/evidence.sh
 ```
 
-Last run: compiled without messages; 184 of 184 automated checks; 82 of 82 in the running application; 6 of 6 after quitting and reopening. The run in the application calls the functions behind the buttons; real mouse clicks were not tested. What was checked how, and steps for a reviewer: [docs/TESTING.md](docs/TESTING.md).
+Last run: compiled without messages; 308 of 308 automated checks; 138 of 138 in the running application; 10 of 10 after quitting and reopening. The run in the application calls the functions behind the buttons; real mouse clicks were not tested. What was checked how, and steps for a reviewer: [docs/TESTING.md](docs/TESTING.md).
 
 ## Documentation
 
@@ -85,13 +87,15 @@ Dataset: [season.json](Resources/seed/season.json), written by `Scripts/build_se
 
 ## Limitations in brief
 
-One user, tested on macOS only. Driving times are estimates. Rooms are recorded, not reserved. Productions, venues, people and stock come from the dataset and have no editing screens. Everything is in pounds with one VAT rate. It is not an accounting or drivers' hours system. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+One user, tested on macOS only. Driving times are estimates. Rooms are recorded, not reserved. Trucks come from the dataset and have no editing screen. Everything is in pounds with one VAT rate. It is not an accounting or drivers' hours system. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Website and brochure
 
 The site is in `site/` (Astro) and is published by `.github/workflows/pages.yml`. `Scripts/brochure.sh` rebuilds the brochure with Google Chrome. The illustrations were generated with ByteDance Seedream 4.5 through OpenRouter; the application does not use OpenRouter.
 
 ## Run statistics
+
+### First version
 
 Built by Claude Code in one session, without a person in between.
 
@@ -108,6 +112,10 @@ Built by Claude Code in one session, without a person in between.
 | OpenRouter | 3 images at $0.04, together $0.12 |
 
 Read from the session transcript with `Scripts/run_metrics.py`: usage fields, counted once per response. The tokens cover the whole session, including a short connection check before the build and two context summaries. The time is wall clock from the start of the build, waiting for tools included. What came after this table was written (its commit, the closing report) is not counted.
+
+### Editing screens
+
+Added later in the same session, by the same model: about 6.9 million tokens (135,640 output, 707,592 cache write, 6,064,194 cache read, 52 uncached input) in 26 responses, 22 minutes of wall clock. Measured while this section was written, so the last test from a fresh copy, the commit and one context summary are not counted. No OpenRouter calls.
 
 ## Credits
 

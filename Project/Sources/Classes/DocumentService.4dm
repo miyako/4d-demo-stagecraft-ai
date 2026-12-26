@@ -138,7 +138,7 @@ Function packing($bookingID : Integer) : Object
 	$v:=$list.vehicle=Null ? ds.Vehicle.all().orderBy("volumeM3 desc").first() : $list.vehicle
 	$k.push({t: "kpi"; items: [{label: "Pieces"; value: $f.num($t.required)}; {label: "Weight"; value: $f.num($t.weight)+" kg"}; {label: "Volume"; value: $f.dec($t.volume)+" m³"}; {label: "Short"; value: String($t.short)}]})
 	$k.push({t: "kv"; label: "Going to"; value: $b.venue.place+", "+$b.venue.address})
-	$k.push({t: "kv"; label: "Get-in"; value: $f.longDay($b.startsOn)+", "+String($b.venue.getInFrom; "00")+":00, "+$b.venue.loading})
+	$k.push({t: "kv"; label: "Get-in"; value: $f.longDay($b.startsOn)+", "+String($b.terms.getInFrom; "00")+":00, "+$b.terms.loading})
 	$k.push({t: "kv"; label: "Truck"; value: $list.vehicle=Null ? "Not assigned" : ($v.name+" ("+$v.code+")")})
 	$k.push({t: "kv"; label: "State"; value: $list.number+", "+$list.status+(($list.loadedBy#"") ? (", loaded by "+$list.loadedBy) : "")})
 	$k.push({t: "chart"; svg: $scenic.truck($t; $v; $list.status; 640; 256); h: 210})
@@ -151,7 +151,7 @@ Function packing($bookingID : Integer) : Object
 				$name+=", "+String($line.qtyHired)+" hired"
 			End if
 			$tick:=($line.qtyPacked>=$line.qtyRequired) ? "✓" : "☐"
-			$k.push({t: "row"; layout: "pack"; c: [$line.asset.code; $name; String($line.qtyRequired); String($line.qtyPacked); $f.num($line.qtyRequired*$line.asset.weightKg)+" kg"; $tick]})
+			$k.push({t: "row"; layout: "pack"; c: [$line.asset.code; $name; String($line.qtyRequired); String($line.qtyPacked); $f.num($line.qtyRequired*$line.weightEach)+" kg"; $tick]})
 		End for each
 	End for each
 	$k.push({t: "sign"; left: "Loaded by"; right: "Checked at the get-in"})

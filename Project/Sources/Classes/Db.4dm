@@ -31,6 +31,21 @@ Function save($e : 4D.Entity)
 		This.fail("Someone else changed this record ("+$e.getDataClass().getInfo().name+"). Refresh and try again. "+String($status.statusText))
 	End if
 
+// Writes a value only when it differs, and notes the field name. Text is compared exactly.
+Function assign($e : 4D.Entity; $name : Text; $value : Variant; $changed : Collection)
+	var $same : Boolean
+	If (Value type($value)=Is text)
+		$same:=(Compare strings(String($e[$name]); $value; sk char codes)=0)
+	Else
+		$same:=($e[$name]=$value)
+	End if
+	If (Not($same) || $e.isNew())
+		$e[$name]:=$value
+	End if
+	If (Not($same))
+		$changed.push($name)
+	End if
+
 Function drop($sel : 4D.EntitySelection)
 	var $left : 4D.EntitySelection
 	$left:=$sel.drop()

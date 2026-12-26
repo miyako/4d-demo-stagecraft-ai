@@ -42,13 +42,13 @@ erDiagram
 
 A show on tour: performance pattern, set footprint, fit-up times.
 
-`ID` Integer, `code` Text, `title` Text, `strapline` Text, `author` Text, `status` Text, `pattern` Text, `runMinutes` Integer, `intervalMinutes` Integer, `stageW` Real, `stageD` Real, `flyH` Real, `powerA` Integer, `getInHours` Integer, `getOutHours` Integer, `color` Text, `openedOn` Date, `closesOn` Date
+`ID` Integer, `code` Text, `title` Text, `strapline` Text, `author` Text, `status` Text, `pattern` Text, `runMinutes` Integer, `intervalMinutes` Integer, `stageW` Real, `stageD` Real, `flyH` Real, `powerA` Integer, `getInHours` Integer, `getOutHours` Integer, `color` Text, `openedOn` Date, `closesOn` Date, `retired` Boolean
 
 ### Role
 
 A part or a crew post of a production.
 
-`ID` Integer, `productionID` Integer, `name` Text, `department` Text, `required` Boolean, `sortOrder` Integer
+`ID` Integer, `productionID` Integer, `name` Text, `department` Text, `required` Boolean, `sortOrder` Integer, `retired` Boolean
 
 ### Person
 
@@ -78,13 +78,13 @@ A period somebody cannot work.
 
 Theatre with stage dimensions, access and position.
 
-`ID` Integer, `code` Text, `name` Text, `city` Text, `country` Text, `address` Text, `latitude` Real, `longitude` Real, `capacity` Integer, `stageW` Real, `stageD` Real, `flyH` Real, `powerA` Integer, `loading` Text, `getInFrom` Integer, `curfew` Integer, `contact` Text, `phone` Text, `notes` Long text, `geoSource` Text, `geocodedAt` Text
+`ID` Integer, `code` Text, `name` Text, `city` Text, `country` Text, `address` Text, `latitude` Real, `longitude` Real, `capacity` Integer, `stageW` Real, `stageD` Real, `flyH` Real, `powerA` Integer, `loading` Text, `getInFrom` Integer, `curfew` Integer, `contact` Text, `phone` Text, `notes` Long text, `geoSource` Text, `geocodedAt` Text, `retired` Boolean
 
 ### Booking
 
 One week at one venue: dates, deal and state.
 
-`ID` Integer, `number` Text, `productionID` Integer, `venueID` Integer, `status` Text, `pencilRank` Integer, `startsOn` Date, `endsOn` Date, `dealType` Text, `guarantee` Integer, `splitPct` Real, `vatPct` Real, `avgTicket` Integer, `targetPct` Real, `confirmedOn` Date, `playedOn` Date, `settledOn` Date, `cancelledOn` Date, `cancelReason` Text, `notes` Long text, `revision` Integer
+`ID` Integer, `number` Text, `productionID` Integer, `venueID` Integer, `status` Text, `pencilRank` Integer, `startsOn` Date, `endsOn` Date, `dealType` Text, `guarantee` Integer, `splitPct` Real, `vatPct` Real, `avgTicket` Integer, `targetPct` Real, `confirmedOn` Date, `playedOn` Date, `settledOn` Date, `cancelledOn` Date, `cancelReason` Text, `notes` Long text, `revision` Integer, `asPlayed` Object
 
 ### Performance
 
@@ -102,7 +102,7 @@ One person called for one part in one performance.
 
 Costume, scenery, lighting, sound or props in stock.
 
-`ID` Integer, `code` Text, `name` Text, `category` Text, `qtyOwned` Integer, `qtyRepair` Integer, `weightKg` Real, `volumeM3` Real, `hireDay` Integer
+`ID` Integer, `code` Text, `name` Text, `category` Text, `qtyOwned` Integer, `qtyRepair` Integer, `weightKg` Real, `volumeM3` Real, `hireDay` Integer, `retired` Boolean
 
 ### ManifestLine
 
@@ -120,7 +120,7 @@ The load for one booking.
 
 Needed, allocated, hired and packed quantity of one asset.
 
-`ID` Integer, `packingListID` Integer, `assetID` Integer, `qtyRequired` Integer, `qtyAllocated` Integer, `qtyHired` Integer, `qtyPacked` Integer
+`ID` Integer, `packingListID` Integer, `assetID` Integer, `qtyRequired` Integer, `qtyAllocated` Integer, `qtyHired` Integer, `qtyPacked` Integer, `unitWeight` Real, `unitVolume` Real
 
 ### Vehicle
 

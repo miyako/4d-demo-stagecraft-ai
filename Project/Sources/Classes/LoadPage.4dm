@@ -81,6 +81,14 @@ Function handle($n : Text; $e : Object)
 	Case of
 		: ($n="dd_vehicle")
 			This.load()
+		: ($n="btn_kitNew")
+			This.main.edit("stock"; 0)
+		: ($n="btn_kitEdit")
+			If (Form.lines_item=Null)
+				This.main.say("Choose a line of the packing list first. Find lists everything in stock."; True)
+			Else
+				This.main.edit("stock"; ds.PackingLine.get(Form.lines_item.ID).assetID)
+			End if
 		: ($n="btn_realloc")
 			This.reallocate()
 		: ($n="btn_hire")

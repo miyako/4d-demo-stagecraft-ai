@@ -62,6 +62,12 @@ Function handle($n : Text; $e : Object)
 			End if
 		: ($n="btn_mxPrev") || ($n="btn_mxNext")
 			This.shift($n="btn_mxPrev" ? -1 : 1)
+		: ($n="btn_perNew")
+			This.main.edit("person"; 0)
+		: ($n="btn_perEdit")
+			If (This.personID#0)
+				This.main.edit("person"; This.personID)
+			End if
 		: ($n="btn_absence")
 			$r:=This.main.ask(This.absenceSpec())
 			If ($r#Null)

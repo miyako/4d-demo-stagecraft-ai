@@ -3,7 +3,7 @@
 shared singleton Class constructor()
 
 Function kinds() : Collection
-	return ["Everything"; "Bookings"; "Venues"; "People"; "Performances"; "Equipment"; "Documents"]
+	return ["Everything"; "Bookings"; "Productions"; "Venues"; "People"; "Performances"; "Equipment"; "Documents"]
 
 Function run($c : Object) : Collection
 	var $out : Collection:=[]
@@ -12,8 +12,10 @@ Function run($c : Object) : Collection
 	var $sel : 4D.EntitySelection
 	var $f : cs.Fmt:=cs.Fmt.me
 	var $status : Text:=String($c.status)
-	var $dated : Boolean
+	var $dated; $register : Boolean
 	var $all : Boolean
+	// records without a life cycle answer only to "any state" and "retired"
+	$register:=($status="") || ($status="retired")
 	$dated:=($c.from#!00-00-00!) || ($c.to#!00-00-00!)
 	$kind:=$c.kind="" ? "Everything" : $c.kind
 	$all:=($kind="Everything")
@@ -36,15 +38,20 @@ Function run($c : Object) : Collection
 			$out.push({kind: "Booking"; ID: $e.ID; bookingID: $e.ID; ref: $e.number; title: $e.venue.place; detail: $e.production.title+" · "+$e.dealText; status: $e.status; date: $f.iso($e.startsOn)})
 		End for each
 	End if
-	If (($all || ($kind="Venues")) && Not($dated) && ($status=""))
-		$sel:=ds.Venue.query("(name = :1 or city = :1 or loading = :1 or notes = :1) and code # :2 and capacity >= :3"; $like; "BASE"; Num($c.minSeats))
-		For each ($e; $sel.orderBy("name"))
-			$out.push({kind: "Venue"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.place; detail: String($e.capacity)+" seats · stage "+$f.dec($e.stageW)+" × "+$f.dec($e.stageD)+" m · "+$e.loading; status: ""; date: ""})
+	If (($all || ($kind="Productions")) && Not($dated) && $register && (Num($c.minSeats)=0))
+		For each ($e; This.register(ds.Production.query("title = :1 or code = :1 or author = :1 or strapline = :1 or roles.name = :1"; $like); $status).orderBy("title"))
+			$out.push({kind: "Production"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.title; detail: $e.author+" · "+$f.range($e.openedOn; $e.closesOn); status: $e.retired ? "retired" : ""; date: ""})
 		End for each
 	End if
-	If (($all || ($kind="People")) && Not($dated) && ($status="") && (Num($c.minSeats)=0))
-		For each ($e; ds.Person.query("name = :1 or skills = :1 or homeTown = :1 or castings.role.name = :1"; $like).orderBy("name"))
-			$out.push({kind: "Person"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.name; detail: $e.kind+" · "+$e.skills+" · "+$e.homeTown; status: $e.active ? "active" : "inactive"; date: ""})
+	If (($all || ($kind="Venues")) && Not($dated) && $register)
+		$sel:=ds.Venue.query("(name = :1 or city = :1 or loading = :1 or notes = :1) and code # :2 and capacity >= :3"; $like; "BASE"; Num($c.minSeats))
+		For each ($e; This.register($sel; $status).orderBy("name"))
+			$out.push({kind: "Venue"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.place; detail: String($e.capacity)+" seats · stage "+$f.dec($e.stageW)+" × "+$f.dec($e.stageD)+" m · "+$e.loading; status: $e.retired ? "retired" : ""; date: ""})
+		End for each
+	End if
+	If (($all || ($kind="People")) && Not($dated) && $register && (Num($c.minSeats)=0))
+		For each ($e; ds.Person.query("name = :1 or skills = :1 or homeTown = :1 or castings.role.name = :1"; $like).query($status="retired" ? "active = false" : "ID > 0").orderBy("name"))
+			$out.push({kind: "Person"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.name; detail: $e.kind+" · "+$e.skills+" · "+$e.homeTown; status: $e.active ? "active" : "retired"; date: ""})
 		End for each
 	End if
 	If (($kind="Performances") || ($all && ($c.text#"") && $dated))
@@ -62,9 +69,9 @@ Function run($c : Object) : Collection
 			$out.push({kind: "Performance"; ID: $e.ID; bookingID: $e.bookingID; ref: $e.booking.number; title: $e.kind+", "+$e.startText+", "+$e.booking.venue.city; detail: $e.booking.production.title+(($e.gross>0) ? (" · "+String($e.ticketsSold)+" sold · "+$f.pounds($e.gross)) : ""); status: $e.status; date: $f.iso($e.onDate)})
 		End for each
 	End if
-	If (($all || ($kind="Equipment")) && Not($dated) && ($status="") && (Num($c.minSeats)=0))
-		For each ($e; ds.Asset.query("name = :1 or code = :1 or category = :1"; $like).orderBy("name"))
-			$out.push({kind: "Equipment"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.name; detail: $e.category+" · "+String($e.qtyOwned)+" owned, "+String($e.qtyRepair)+" in repair · "+$f.dec($e.weightKg)+" kg each"; status: $e.qtyRepair>0 ? "repair" : ""; date: ""})
+	If (($all || ($kind="Equipment")) && Not($dated) && $register && (Num($c.minSeats)=0))
+		For each ($e; This.register(ds.Asset.query("name = :1 or code = :1 or category = :1"; $like); $status).orderBy("name"))
+			$out.push({kind: "Equipment"; ID: $e.ID; bookingID: 0; ref: $e.code; title: $e.name; detail: $e.category+" · "+String($e.qtyOwned)+" owned, "+String($e.qtyRepair)+" in repair · "+$f.dec($e.weightKg)+" kg each"; status: $e.retired ? "retired" : ($e.qtyRepair>0 ? "repair" : ""); date: ""})
 		End for each
 	End if
 	If ($all || ($kind="Documents"))
@@ -85,6 +92,10 @@ Function run($c : Object) : Collection
 		End if
 	End if
 	return $out
+
+// Everything, or only what has been retired
+Function register($sel : 4D.EntitySelection; $status : Text) : 4D.EntitySelection
+	return $status="retired" ? $sel.query("retired = true") : $sel
 
 // [{label; count}] for the filter strip
 Function facets($rows : Collection; $key : Text) : Collection
